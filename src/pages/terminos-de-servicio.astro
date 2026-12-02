@@ -1,5 +1,6 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
+import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
 ---
 
 <LegalLayout
@@ -142,9 +143,9 @@ import LegalLayout from "../layouts/LegalLayout.astro";
   <h2>14. Contacto</h2>
   <p>
     Para cualquier consulta sobre estos términos escríbenos a{" "}
-    <a href="mailto:juanra@gmail.com">juanra@gmail.com</a> o por{" "}
-    <a href="https://wa.me/51956402456" target="_blank" rel="noopener">
-      WhatsApp al +51 956 402 456
+    <a href="mailto:juanrasoftware@gmail.com">juanrasoftware@gmail.com</a> o por{" "}
+    <a href={whatsappUrl(WA_MESSAGES.legal)} target="_blank" rel="noopener">
+      WhatsApp al +51 936 803 108
     </a>
   </p>
 </LegalLayout>

@@ -1,6 +1,7 @@
 ---
 import Navbar from "./Navbar.astro";
 import Button from "./ui/Button.astro";
+import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
 import { Image } from "astro:assets";
 import heroImage from "../assets/hero_image_1.webp";
 ---
@@ -39,7 +40,7 @@ import heroImage from "../assets/hero_image_1.webp";
       data-aos-delay={300}
       class="text-[48px]/[1.1] sm:text-[64px]/[1.1] md:text-[92px]/[85px] text-[#F5F6EF] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold text-left w-full"
     >
-      SOLUCIONES DIGITALES PARA <br class="hidden lg:block" />
+      PÁGINAS WEB Y SISTEMAS PARA <br class="hidden lg:block" />
       <span data-aos="fade-up" data-aos-delay={400} class="text-[#ddff75]">
         POTENCIAR TU NEGOCIO
       </span>
@@ -61,7 +62,7 @@ import heroImage from "../assets/hero_image_1.webp";
       <Button
         target="_blank"
         aria-label="Cotizar por WhatsApp"
-        href="https://wa.me/51956402456"
+        href={whatsappUrl(WA_MESSAGES.hero)}
         class="bg-[#ddff75] hover:bg-[#b0d941] hover:shadow-[0_8px_25px_-8px_rgba(199,241,75,0.5)] text-[#121507] hover:-translate-y-px gap-2 px-7.5! py-4! font-['Instrument_Sans',system-ui,sans-serif]"
       >
         Cotizar mi proyecto ↗

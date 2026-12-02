@@ -1,12 +1,13 @@
 ---
 import Button from "./ui/Button.astro";
+import { whatsappUrl } from "../config/whatsapp";
 
 const solutions = [
   {
     number: "01",
     category: "SITIO WEB",
     title: ["PAGINAS", "WEB"],
-    quoteMessage: "Hola, quiero cotizar una página web para mi negocio.",
+    quoteMessage: "¡Hola Juanra! 👋 Me interesa una página web para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?",
     description: "Lista para campañas de publicidad y para aparecer en Google.",
     features: [
       "Diseño a medida, sin plantillas",
@@ -35,7 +36,7 @@ const solutions = [
     number: "02",
     category: "COMERCIO",
     title: ["MENÚS", "DIGITALES"],
-    quoteMessage: "Hola, quiero cotizar un catálogo digital para mi negocio.",
+    quoteMessage: "¡Hola Juanra! 👋 Me interesa un menú o catálogo digital para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?",
     description:
       "Tu menú real, con fotos y precios. Para negocios que actualizan productos y precios seguido.",
     features: [
@@ -64,7 +65,7 @@ const solutions = [
     number: "03",
     category: "SOFTWARE",
     title: ["SISTEMA", "A MEDIDA"],
-    quoteMessage: "Hola, quiero cotizar un sistema a medida para mi negocio.",
+    quoteMessage: "¡Hola Juanra! 👋 Me interesa un sistema a medida para mi negocio. ¿Podemos conversar sobre lo que necesito?",
     description:
       "Automatiza procesos, gestiona tu negocio, inventario y clientes desde un solo lugar.",
     features: [
@@ -204,7 +205,7 @@ const solutions = [
             </div>
             <Button
               label="Cotizar ↗"
-              href={`https://wa.me/51956402456?text=${encodeURIComponent(solution.quoteMessage)}`}
+              href={whatsappUrl(solution.quoteMessage)}
               target="_blank"
               aria-label={`Cotizar ${solution.category.toLowerCase()} por WhatsApp`}
               class={`w-full mt-2 font-['Instrument_Sans',system-ui,sans-serif] ${solution.theme.quoteButton}`}

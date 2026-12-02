@@ -2,17 +2,16 @@
 import SEO from "../components/SEO.astro";
 import Hero from "../components/hero.astro";
 import Services from "../components/services.astro";
-// import Projects from "../components/projects.astro";
+import Projects from "../components/projects.astro";
 import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
 import Footer from "../components/footer.astro";
 import "../styles/global.css";
-import logoImage from "../assets/logo1.webp";
-import heroImage from "../assets/hero_image_1.webp";
 
-const title = "juanra software | Páginas web y sistemas a medida en Lima";
+const title = "juanra software | Diseño de páginas web en Lima";
 const description =
-  "Desarrollador web en Lima, Perú: páginas web profesionales, menús digitales y sistemas de gestión a medida para negocios. Hablas directo conmigo, sin intermediarios.";
+  "Páginas web, menús digitales y sistemas a medida en Lima, Perú, con SEO y WhatsApp. Hablas directo conmigo. Cotiza gratis.";
+
 const siteUrl = Astro.site!.href;
 const jsonLd = {
   "@context": "https://schema.org",
@@ -21,22 +20,49 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": `${siteUrl}#business`,
       name: "juanra software",
-      alternateName: ["Juanra Software", "juanrasoftware"],
+      alternateName: ["Juanra Software", "juanrasoftware", "juanra"],
       description:
         "Desarrollo de páginas web, menús digitales y sistemas de gestión a medida en Lima, Perú",
       url: siteUrl,
-      logo: new URL(logoImage.src, siteUrl).href,
-      image: new URL(heroImage.src, siteUrl).href,
-      areaServed: [
-        { "@type": "City", name: "Lima" },
-        { "@type": "Country", name: "Perú" },
-      ],
+      telephone: "+51936803108",
+      logo: new URL("/apple-touch-icon.png", siteUrl).href, // 180x180, URL estable
+      image: new URL("/og-image.jpg", siteUrl).href, // 1200x630, URL estable
       address: {
         "@type": "PostalAddress",
         addressLocality: "Lima",
         addressRegion: "Lima",
         addressCountry: "PE",
       },
+      areaServed: [
+        { "@type": "City", name: "Lima" },
+        { "@type": "Country", name: "Perú" },
+      ],
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "13:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "14:00",
+          closes: "19:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Saturday", "Sunday"],
+          opens: "09:00",
+          closes: "13:00",
+        },
+      ],
+      hasMap: "https://www.google.com/maps?cid=956738372448995822",
+      sameAs: [
+        "https://www.instagram.com/juanra_software",
+        "https://www.tiktok.com/@juanrasoftware",
+      ],
+      email: "juanrasoftware@gmail.com",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Servicios",
@@ -44,25 +70,19 @@ const jsonLd = {
           "Páginas web profesionales",
           "Menús digitales personalizados",
           "Sistemas de gestión y logística a medida",
+          "Soporte por WhatsApp",
         ].map((name) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name },
         })),
       },
       knowsLanguage: "es",
-      telephone: "+51956402456",
-      email: "juanra@gmail.com",
-      sameAs: [
-        "https://www.instagram.com/juanra_software",
-        "https://www.tiktok.com/@juanrasoftware",
-      ],
-      founder: { "@id": `${siteUrl}#person` },
+      founder: { "@id": `${siteUrl}#person` }, //Solo si el objeto Person existe
     },
     {
       "@type": "Person",
       "@id": `${siteUrl}#person`,
       name: "Juanra",
-      alternateName: ["juanra", "Juanra Software"],
       jobTitle: "Desarrollador web",
       url: siteUrl,
       worksFor: { "@id": `${siteUrl}#business` },
@@ -74,13 +94,15 @@ const jsonLd = {
       sameAs: [
         "https://www.instagram.com/juanra_software",
         "https://www.tiktok.com/@juanrasoftware",
+        "https://www.linkedin.com/in/juan-ramirez-developer"
       ],
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}#website`,
-      url: siteUrl,
       name: "juanra software",
+      alternateName: ["Juanra Software", "juanrasoftware", "juanra"],
+      url: siteUrl,
       inLanguage: "es-PE",
       publisher: { "@id": `${siteUrl}#business` },
     },
@@ -97,21 +119,37 @@ const jsonLd = {
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
+    />
     <SEO title={title} description={description} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    </script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WP9XJ9DM"
+    ></script>
+    <!-- End Google Tag Manager -->
   </head>
-  <script
-    async
-    src="https://www.googletagmanager.com/gtm.js?id=GTM-WP9XJ9DM"
-  ></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-  </script>
   <body class="box-border h-fit flex flex-col gap-0 justify-start items-start bg-[#EFF1EA] mx-auto overflow-x-hidden">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WP9XJ9DM"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe
+      ></noscript
+    >
+    <!-- End Google Tag Manager (noscript) -->
     <Hero />
     <div
       data-pencil-name="Interlude"
@@ -150,7 +188,7 @@ const jsonLd = {
       </div>
     </div>
     <Services />
-    <!-- <Projects /> -->
+    <Projects />
     <HowWorks />
     <Cta />
     <Footer />

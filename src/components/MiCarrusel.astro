@@ -1,15 +1,16 @@
 ---
-// DESACTIVADO TEMPORALMENTE: componente comentado hasta reactivar la sección de proyectos.
-// Para reactivarlo: quita los delimitadores de comentario y descomenta <Projects /> en src/pages/index.astro.
-/*
 import { ArrowUpRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import "swiper/css";
 import "swiper/css/navigation";
+import barrabodegaImg from "../assets/project_barrabodega.jpg";
 
 // 1. Definimos la estructura de nuestros datos
 interface Project {
   title: string;
-  image: string;
+  image: ImageMetadata; // importada desde src/assets (1200×630)
+  alt: string;
   url: string;
   description: string;
   category: string;
@@ -18,46 +19,43 @@ interface Project {
 // 2. Creamos el array con los datos
 const projects: Project[] = [
   {
-    title: "CASA NORTE",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop", // Pon aquí tu ruta de imagen real
-    url: "casanorte.com",
+    title: "BARRABODEGA",
+    image: barrabodegaImg,
+    alt: "BarraBodega, app para bodegas: ventas, inventario y fiados desde el celular",
+    url: "https://barrabodega.lat",
     description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
+      "App para tiendas de barrio en Perú: escanea productos, registra ventas, controla fiados y sabe cuánto ganaste hoy. Prueba gratis 1 mes.",
     category: "Sistema a medida",
   },
-  {
-    title: "EDIFICIO SUR",
-    image:
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
-    url: "edificiosur.com",
-    description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
-    category: "Menú Digital",
-  },
-  {
-    title: "VILLA ESTE",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop",
-    url: "villaeste.mx",
-    description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
-    category: "Sistema a medida",
-  },
-  {
-    title: "CASA NORTE",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop",
-    url: "casanorte.com",
-    description:
-      "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
-    category: "Landing Page",
-  },
+  // {
+  //   title: "EDIFICIO SUR",
+  //   image:
+  //     "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
+  //   url: "edificiosur.com",
+  //   description:
+  //     "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
+  //   category: "Menú Digital",
+  // },
+  // {
+  //   title: "VILLA ESTE",
+  //   image:
+  //     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop",
+  //   url: "villaeste.mx",
+  //   description:
+  //     "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
+  //   category: "Sistema a medida",
+  // },
+  // {
+  //   title: "CASA NORTE",
+  //   image:
+  //     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop",
+  //   url: "casanorte.com",
+  //   description:
+  //     "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis vero eum eos praesentium ipsum itaque assumenda sed impedit",
+  //   category: "Landing Page",
+  // },
 ];
-*/
 ---
-
-{/*
 
 <div
   id="projects-track"
@@ -68,40 +66,30 @@ const projects: Project[] = [
   <div class="swiper-wrapper">
     {projects.map((project) => (
       <div class="swiper-slide project-slide min-w-0 shrink-0 h-fit flex flex-col gap-3.5 justify-start items-start">
-        <div
-          class="relative box-border w-full aspect-3/2 min-h-50 shrink-0 flex flex-col gap-0 p-2 justify-between items-start overflow-hidden bg-[#0B0D09]"
-        >
-          <img
+        <div class="relative box-border w-full aspect-40/21 shrink-0 flex flex-col gap-0 p-2 justify-between items-start overflow-hidden bg-[#0B0D09]">
+          <Image
             src={project.image}
-            alt={project.title}
-            class="project-image absolute inset-0 w-full h-full object-cover opacity-60"
+            alt={project.alt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1280px) 420px, (min-width: 768px) 50vw, 95vw"
+            class="project-image absolute inset-0 w-full h-full object-cover"
           />
           <div class="relative z-10 w-full h-full flex flex-col justify-between">
-            <div
-              class="text-xs/[normal] w-fit box-border font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[1.4px] text-left whitespace-nowrap text-white bg-[#0B0D09]/50 p-1 rounded-sm"
-            >
+            <div class="self-end text-xs/[normal] w-fit box-border font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[1.4px] text-left whitespace-nowrap text-white bg-[#0B0D09]/50 p-1 rounded-sm">
               {project.category}
             </div>
           </div>
         </div>
-        <div
-          class="box-border w-full h-fit shrink-0 flex flex-row gap-4 justify-between items-start pt-3"
-        >
-          <div
-            class="box-border flex-[1_1_0] h-fit flex flex-col gap-1.25 justify-start items-start min-w-0"
-          >
-            <div
-              class="text-[22px]/[22px] sm:text-[26px]/[26px] box-border w-full text-[#0D0F0B] font-['Big_Shoulders',system-ui,sans-serif] font-bold text-left truncate"
-            >
+        <div class="box-border w-full h-fit shrink-0 flex flex-row gap-4 justify-between items-start pt-3">
+          <div class="box-border flex-[1_1_0] h-fit flex flex-col gap-1.25 justify-start items-start min-w-0">
+            <div class="text-[22px]/[22px] sm:text-[26px]/[26px] box-border w-full text-[#0D0F0B] font-['Big_Shoulders',system-ui,sans-serif] font-bold text-left truncate">
               {project.title}
             </div>
-            <div
-              class="text-xs/[normal] box-border text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[0.6px] text-left line-clamp-3 w-full"
-            >
+            <div class="text-xs/[normal] box-border text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[0.6px] text-left line-clamp-3 w-full">
               {project.description}
             </div>
           </div>
-          <a href={project.url} target="_blank">
+          <a href={project.url} target="_blank" rel="noopener" aria-label={`Ver ${project.title}`}>
             <ArrowUpRight class="box-border w-4.5 shrink-0 h-4.5 overflow-visible text-[#0d0f0b]" />
           </a>
         </div>
@@ -193,4 +181,3 @@ const projects: Project[] = [
     background-color: #fff;
   }
 </style>
-*/}

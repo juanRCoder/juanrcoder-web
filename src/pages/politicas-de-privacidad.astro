@@ -1,5 +1,6 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
+import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
 ---
 
 <LegalLayout
@@ -16,9 +17,9 @@ import LegalLayout from "../layouts/LegalLayout.astro";
   <h2>1. Responsable del tratamiento</h2>
   <p>
     Para cualquier consulta sobre mis servicios puedes escribirme a{" "}
-    <a href="mailto:juanra@gmail.com">juanra@gmail.com</a> o por{" "}
-    <a href="https://wa.me/51956402456" target="_blank" rel="noopener">
-      WhatsApp al +51 956 402 456
+    <a href="mailto:juanrasoftware@gmail.com">juanrasoftware@gmail.com</a> o por{" "}
+    <a href={whatsappUrl(WA_MESSAGES.legal)} target="_blank" rel="noopener">
+      WhatsApp al +51 936 803 108
     </a>
   </p>
   <h2>2. Datos que recopilo</h2>
@@ -81,7 +82,7 @@ import LegalLayout from "../layouts/LegalLayout.astro";
   <p>
     Tienes derecho a acceder, rectificar, cancelar y oponerte al tratamiento de
     tus datos personales. Para ejercerlos, escribeme a{" "}
-    <a href="mailto:juanra@gmail.com">juanra@gmail.com</a> indicando tu nombre y
+    <a href="mailto:juanrasoftware@gmail.com">juanrasoftware@gmail.com</a> indicando tu nombre y
     el derecho que deseas ejercer. Respondere a la brevedad, y de considerarlo
     necesario te oriento para presentar tu reclamo ante la Autoridad Nacional de
     Protección de Datos Personales.

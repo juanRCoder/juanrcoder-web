@@ -22,7 +22,13 @@ const { title, description, updated } = Astro.props;
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <SEO title={`${title} | Juanra Software`} description={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
+    />
+    <SEO title={`${title} | juanra software`} description={description} />
   </head>
   <body class="bg-[#EFF1EA] flex flex-col min-h-screen overflow-x-hidden">
     <header class="sticky top-0 z-50 bg-[#0B0D09]/75 backdrop-blur-md w-full">
@@ -71,7 +77,7 @@ const { title, description, updated } = Astro.props;
           </a>
           <span aria-hidden="true">·</span>
           <a
-            href="/politicas-de-privacidad"
+            href="/politicas-de-privacidad/"
             class="underline underline-offset-4 hover:text-[#C7F14B]"
           >
             Política de Privacidad
@@ -82,12 +88,12 @@ const { title, description, updated } = Astro.props;
           <p>© 2026 juanra software. Todos los derechos reservados.</p>
           <ul class="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-[#C7F14B]">
             <li>
-              <a href="/politicas-de-privacidad" class="hover:underline">
+              <a href="/politicas-de-privacidad/" class="hover:underline">
                 Política de Privacidad
               </a>
             </li>
             <li>
-              <a href="/terminos-de-servicio" class="hover:underline">
+              <a href="/terminos-de-servicio/" class="hover:underline">
                 Términos de Servicio
               </a>
             </li>

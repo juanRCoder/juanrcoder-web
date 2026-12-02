@@ -2,11 +2,12 @@
 import { Menu, X } from "@lucide/astro";
 import { Image } from "astro:assets";
 import Button from "./ui/Button.astro";
+import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
 import logoImage from "../assets/logo1.webp";
 
 const navLinks = [
   { href: "#servicios", label: "Servicios" },
-  // { href: "#proyectos", label: "Proyectos" },
+  { href: "#proyectos", label: "Proyectos" },
   { href: "#contacto", label: "Contacto" },
 ] as const;
 ---
@@ -47,7 +48,7 @@ const navLinks = [
     <Button
       label="Hablemos ↗"
       target="_blank"
-      href="https://wa.me/51956402456"
+      href={whatsappUrl(WA_MESSAGES.navbar)}
       aria-label="Cotizar por WhatsApp"
       class="hidden! md:flex! bg-transparent hover:bg-white/10 hover:shadow-[0_0_15px_rgba(245,246,239,0.2)] text-white hover:-translate-y-px gap-2 font-['Instrument_Sans',system-ui,sans-serif] border border-[#F5F6EF]/50 px-3.5 py-2.5"
     />
@@ -83,7 +84,7 @@ const navLinks = [
         </a>
       ))}
       <a
-        href="https://wa.me/51956402456"
+        href={whatsappUrl(WA_MESSAGES.navbar)}
         target="_blank"
         rel="noopener noreferrer"
         class="px-4 py-4 text-xs text-center text-[#A7AC9F] hover:text-[#C7F14B] transition-colors font-['Geist_Mono',system-ui,sans-serif] tracking-[1.2px]"
