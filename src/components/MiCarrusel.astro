@@ -75,7 +75,7 @@ const projects: Project[] = [
             class="project-image absolute inset-0 w-full h-full object-cover"
           />
           <div class="relative z-10 w-full h-full flex flex-col justify-between">
-            <div class="self-end text-xs/[normal] w-fit box-border font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[1.4px] text-left whitespace-nowrap text-white bg-[#0B0D09]/50 p-1 rounded-sm">
+            <div class="self-end text-[11px]/[normal] sm:text-xs/[normal] w-fit box-border font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[1.4px] text-left whitespace-nowrap text-white bg-[#0B0D09]/85 px-2 py-1 rounded-sm">
               {project.category}
             </div>
           </div>
@@ -85,11 +85,11 @@ const projects: Project[] = [
             <div class="text-[22px]/[22px] sm:text-[26px]/[26px] box-border w-full text-[#0D0F0B] font-['Big_Shoulders',system-ui,sans-serif] font-bold text-left truncate">
               {project.title}
             </div>
-            <div class="text-xs/[normal] box-border text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[0.6px] text-left line-clamp-3 w-full">
+            <div class="text-[13px]/[20px] sm:text-xs/[normal] box-border text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] font-normal tracking-[0.6px] text-left sm:line-clamp-3 w-full">
               {project.description}
             </div>
           </div>
-          <a href={project.url} target="_blank" rel="noopener" aria-label={`Ver ${project.title}`}>
+          <a class="shrink-0 -m-3 p-3" href={project.url} target="_blank" rel="noopener" aria-label={`Ver ${project.title}`}>
             <ArrowUpRight class="box-border w-4.5 shrink-0 h-4.5 overflow-visible text-[#0d0f0b]" />
           </a>
         </div>
@@ -102,10 +102,13 @@ const projects: Project[] = [
   import Swiper from "swiper";
   import { Navigation } from "swiper/modules";
 
+  // Con un solo proyecto, en celular ocupa todo el ancho.
+  const hasMany = document.querySelectorAll(".project-slide").length > 1;
+
   const swiper = new Swiper(".mySwiper", {
     modules: [Navigation],
     speed: 550,
-    slidesPerView: 1.05,
+    slidesPerView: hasMany ? 1.05 : 1,
     spaceBetween: 16,
     loop: true,
     grabCursor: true,

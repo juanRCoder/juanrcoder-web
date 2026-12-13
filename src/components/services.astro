@@ -44,7 +44,7 @@ const solutions = [
     description:
       "Tu menú real, con fotos y precios. Para negocios que actualizan productos y precios seguido.",
     features: [
-      "25 productos cargados(negociable)",
+      "25 productos cargados (negociable)",
       "Categorías y buscador",
       "Panel para que actualices solo",
       "SEO de productos + Google Maps",
@@ -149,7 +149,7 @@ const solutions = [
                 {solution.number}
               </div>
               <p
-                class={`text-[9px]/[normal] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.4px] ${solution.theme.textMuted}`}
+                class={`text-[11px]/[normal] sm:text-[9px]/[normal] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.4px] ${solution.theme.textMuted}`}
               >
                 {solution.category}
               </p>
@@ -166,7 +166,7 @@ const solutions = [
             </div>
 
             <div
-              class={`text-[14px]/[22px] w-full font-['Instrument_Sans',system-ui,sans-serif] ${solution.theme.textMuted}`}
+              class={`text-[15px]/[23px] sm:text-[14px]/[22px] w-full font-['Instrument_Sans',system-ui,sans-serif] ${solution.theme.textMuted}`}
             >
               {solution.description}
             </div>
@@ -179,7 +179,7 @@ const solutions = [
               >
                 <div class={`w-1.5 h-1.5 ${solution.theme.bullet}`} />
                 <div
-                  class={`text-[13.5px]/[18px] flex-1 font-['Instrument_Sans',system-ui,sans-serif] ${solution.theme.textMain}`}
+                  class={`text-[15px]/[20px] sm:text-[13.5px]/[18px] flex-1 font-['Instrument_Sans',system-ui,sans-serif] ${solution.theme.textMain}`}
                 >
                   {feature}
                 </div>
@@ -190,7 +190,7 @@ const solutions = [
           <div class="w-full flex flex-col gap-2.25">
             <div class="w-full flex flex-wrap gap-x-2 gap-y-1 justify-between">
               <div
-                class={`text-[9.5px]/[normal] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.4px] ${solution.theme.textMuted}`}
+                class={`text-[11px]/[normal] sm:text-[9.5px]/[normal] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.4px] ${solution.theme.textMuted}`}
               >
                 PLAZO DE ENTREGA
               </div>
@@ -219,7 +219,7 @@ const solutions = [
               <a
                 href={solution.plansUrl}
                 aria-label={`Ver planes de ${solution.title.join(" ").toLowerCase()}`}
-                class={`group/plans h-8 self-center inline-flex items-center gap-2 px-3 text-[14px]/[20px] font-semibold font-['Instrument_Sans',system-ui,sans-serif] hover:underline underline-offset-4 ${solution.theme.plansLink}`}
+                class={`group/plans h-8 max-md:h-11 self-center inline-flex items-center gap-2 px-3 text-[14px]/[20px] font-semibold font-['Instrument_Sans',system-ui,sans-serif] hover:underline underline-offset-4 ${solution.theme.plansLink}`}
               >
                 Ver planes →
               </a>

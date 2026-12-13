@@ -36,7 +36,7 @@ const {
 
 <section
   aria-labelledby="servicio-title"
-  class="w-full min-h-svh md:min-h-[max(40rem,100svh)] flex flex-col gap-8 px-6 pt-24 pb-6 md:px-16 md:pt-30 md:pb-8 overflow-hidden relative bg-[#0B0D09]"
+  class="w-full min-h-svh md:min-h-[max(40rem,100svh)] flex flex-col gap-8 px-5 pt-24 pb-6 sm:px-8 md:px-16 md:pt-30 md:pb-8 overflow-hidden relative bg-[#0B0D09]"
 >
   <Image
     src={image}
@@ -112,11 +112,11 @@ const {
     <dl
       data-aos="fade-up"
       data-aos-delay={500}
-      class="flex justify-between sm:justify-end gap-5 sm:gap-8"
+      class="flex gap-5 sm:gap-8"
     >
       {stats.map((stat) => (
         <div class="flex flex-col-reverse justify-end gap-1">
-          <dt class="text-[9px]/[13px] sm:text-[10px]/[14px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.8px] sm:tracking-[1.2px] uppercase">
+          <dt class="text-[11px]/[15px] sm:text-[10px]/[14px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.8px] sm:tracking-[1.2px] uppercase">
             {stat.label}
           </dt>
           <dd class="text-[36px]/[36px] md:text-[40px]/[40px] text-[#F5F6EF] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold">
@@ -130,13 +130,13 @@ const {
   <div class="w-full pt-4 border-t border-[#F5F6EF33] relative">
     <ul
       role="list"
-      class="w-full max-w-360 mx-auto flex flex-wrap justify-between gap-x-6 gap-y-2 text-[10px]/[16px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.2px]"
+      class="w-full max-w-360 mx-auto flex flex-wrap justify-between gap-x-6 gap-y-2 text-[11px]/[16px] sm:text-[10px]/[16px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.2px]"
     >
       {plans.map((plan) => (
         <li>
           <a
             href={`#${plan.id}`}
-            class="hover:text-[#ddff75] transition-colors"
+            class="inline-block max-sm:py-1 hover:text-[#ddff75] transition-colors"
           >
             {plan.number} — {plan.title} ↓
           </a>

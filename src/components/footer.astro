@@ -84,7 +84,7 @@ const footerData: {
           >
             <h3
               id={`footer-col-${column.title}`}
-              class="text-[10px]/[normal] text-[#F5F6EF] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.8px]"
+              class="text-[11px]/[normal] sm:text-[10px]/[normal] text-[#F5F6EF] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.8px]"
             >
               {column.title}
             </h3>
@@ -115,12 +115,12 @@ const footerData: {
                   ) : link.href ? (
                     <a
                       href={link.href}
-                      class="text-[14px]/[normal] text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif] hover:underline wrap-break-word"
+                      class="inline-block max-sm:py-1 text-[15px]/[21px] sm:text-[14px]/[normal] text-[#A7AC9F] font-['Instrument_Sans',system-ui,sans-serif] hover:underline wrap-break-word"
                     >
                       {link.label}
                     </a>
                   ) : (
-                    <span class="text-[14px]/[normal] text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif] wrap-break-word">
+                    <span class="inline-block max-sm:py-1 text-[15px]/[21px] sm:text-[14px]/[normal] text-[#A7AC9F] font-['Instrument_Sans',system-ui,sans-serif] wrap-break-word">
                       {link.label}
                     </span>
                   )}
@@ -138,11 +138,11 @@ const footerData: {
         </p>
 
         <nav aria-label="Enlaces legales">
-          <ul class="flex flex-wrap gap-x-2 gap-y-1">
+          <ul class="flex flex-wrap gap-x-5 gap-y-2">
             {footerData.legalLinks.map((legal) => (
               <li class="text-[11px]/[normal] sm:text-[10px]/[normal] text-[#8B9284] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.8px] sm:tracking-[1.2px] whitespace-nowrap">
                 {legal.href ? (
-                  <a href={legal.href} class="hover:underline">
+                  <a href={legal.href} class="inline-block max-sm:py-1 hover:underline">
                     {legal.label}
                   </a>
                 ) : (
