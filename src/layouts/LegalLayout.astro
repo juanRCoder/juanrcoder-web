@@ -3,7 +3,13 @@ import SEO from "../components/SEO.astro";
 import "../styles/global.css";
 import logoImage from "../assets/logo1.webp";
 import { Image } from "astro:assets";
-import { pageGraph } from "../config/jsonld";
+import {
+  localBusiness,
+  person,
+  website,
+  webpages,
+  breadcrumblists,
+} from "../config/jsonld";
 
 interface Props {
   title: string;
@@ -13,12 +19,22 @@ interface Props {
 
 const { title, description, updated } = Astro.props;
 const pageTitle = `${title} | juanra software`;
-const jsonLd = pageGraph({
-  pathname: Astro.url.pathname,
-  title: pageTitle,
-  description,
-  breadcrumb: title,
-});
+// Datos estructurados: se editan en config/jsonld.ts
+const { pathname } = Astro.url;
+const webpage = webpages.find((w) => w.url.endsWith(pathname));
+const breadcrumblist = breadcrumblists.find((b) =>
+  b["@id"].includes(pathname),
+);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    localBusiness,
+    person,
+    website,
+    { ...webpage, name: pageTitle, description },
+    breadcrumblist,
+  ],
+};
 ---
 
 <!doctype html>

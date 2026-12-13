@@ -4,7 +4,6 @@ export interface Plan {
   number: string;
   category: string;
   title: string;
-  schemaName: string; // nombre del plan en los datos estructurados
   description: string;
   idealFor: string;
   features: string[];

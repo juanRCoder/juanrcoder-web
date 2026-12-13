@@ -1,263 +1,419 @@
-/*
- * Datos estructurados (JSON-LD) de juanra software.
- * ÚNICA fuente: si cambia un dato del negocio, se cambia solo aquí.
- *
- * Reglas:
- * - Nombre, teléfono, ciudad y horario deben ser iguales a Google Business Profile.
- * - Solo datos reales que también se vean en la web (no precios ni reseñas que no estén publicados).
- * - Cada página usa `pageGraph()`, que junta negocio + persona + sitio + página.
- */
-import { WHATSAPP_NUMBER } from "./whatsapp";
+// ┌─────────────────────────────────┬───────────────────────────────────────────────────────────────────────┐
+// │ Nicho                           │ @type                                                                 │
+// ├─────────────────────────────────┼───────────────────────────────────────────────────────────────────────┤
+// │ Clínica dental                  │ Dentist                                                               │
+// │ Restaurante                     │ Restaurant (o CafeOrCoffeeShop, FastFoodRestaurant, Bakery, BarOrPub) │
+// │ Gimnasio                        │ ExerciseGym                                                           │
+// │ Inmobiliaria                    │ RealEstateAgent                                                       │
+// │ Agencia, diseñador, consultor   │ LocalBusiness (NO ProfessionalService: schema.org lo desaconseja)     │
+// │ SaaS que se usa en el navegador │ WebApplication                                                        │
+// │ App de celular (Android o iOS)  │ MobileApplication                                                     │
+// │ Programa de escritorio o mixto  │ SoftwareApplication                                                   │
+// │ Juego                           │ VideoGame                                                             │
+// └─────────────────────────────────┴───────────────────────────────────────────────────────────────────────┘
 
-type Node = Record<string, unknown>;
+// Dos cosas que ayudan si agregas una sección de videos:
+// - El texto alrededor del video: el título y la descripción de la sección, con palabras clave, ayudan a posicionar la página.
+// - YouTube: si quieres que el video aparezca en búsquedas de video, súbelo ahí. Puedes incrustarlo en la página o dejar tu archivo .mp4 y poner el enlace en la descripción de YouTube.
 
-const SITE_URL = new URL("/", import.meta.env.SITE).href; // "site" de astro.config.mjs
-const abs = (path: string) => new URL(path, SITE_URL).href;
-const ref = (id: string) => ({ "@id": id });
-
-// Ids únicos para enlazar los objetos entre sí. No cambiarlos: Google ya los conoce.
-const BUSINESS_ID = `${SITE_URL}#business`;
-const PERSON_ID = `${SITE_URL}#person`;
-const WEBSITE_ID = `${SITE_URL}#website`;
-
-const PHONE = `+${WHATSAPP_NUMBER}`;
-const EMAIL = "juanrasoftware@gmail.com";
-const SOCIAL = [
-  "https://www.instagram.com/juanra_software",
-  "https://www.tiktok.com/@juanrasoftware",
-];
-const AREA_SERVED = [
-  { "@type": "City", name: "Lima" },
-  { "@type": "Country", name: "Perú" },
-];
-
-const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-const hours = (dayOfWeek: string[], opens: string, closes: string) => ({
-  "@type": "OpeningHoursSpecification",
-  dayOfWeek,
-  opens,
-  closes,
-});
+// Qué bloques lleva el "@graph" de cada página:
+// - Inicio:             [localBusiness, person, website, webpage]
+// - Página de servicio: [localBusiness, person, website, webpage, breadcrumblist, service]
+// - Página legal:       [localBusiness, person, website, webpage, breadcrumblist]
+// webpages, breadcrumblists y services son listas: cada página busca el suyo por su URL.
 
 /*
- * ─── NEGOCIO ─────────────────────────────────────────────────────────────────
- * LocalBusiness y no ProfessionalService: schema.org desaconseja ese tipo.
- * Sin local físico: va la ciudad y areaServed, sin streetAddress ni geo.
+ * ─── NEGOCIO LOCAL ───────────────────────────────────────────────────────────
  */
-export const localBusiness: Node = {
-  "@type": "LocalBusiness",
-  "@id": BUSINESS_ID,
-  name: "juanra software",
+export const localBusiness = {
+  "@type": "LocalBusiness", // o subtipo: 'Dentist', 'Restaurant', 'ExerciseGym'...
+  "@id": "https://juanrasoftware.lat/#business", // id único para enlazarlo desde otros objetos
+  // --- Imprescindibles --------------------------------------------------------
+  name: "juanra software", // igual al de tu Google Business Profile
   alternateName: ["Juanra Software", "juanrasoftware", "juanra"],
   description:
     "Desarrollo de páginas web, menús digitales y sistemas de gestión a medida en Lima, Perú",
-  url: SITE_URL,
-  telephone: PHONE,
-  email: EMAIL,
+  url: "https://juanrasoftware.lat/",
+  telephone: "+51936803108", // igual al de config/whatsapp.ts
+  email: "juanrasoftware@gmail.com",
   logo: {
     "@type": "ImageObject",
-    url: abs("/apple-touch-icon.png"),
+    url: "https://juanrasoftware.lat/apple-touch-icon.png",
     width: 180,
     height: 180,
   },
-  image: abs("/og-image.jpg"),
+  image: "https://juanrasoftware.lat/og-image.jpg",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Lima",
-    addressRegion: "Lima",
-    addressCountry: "PE",
+    // streetAddress: 'Av. Ejemplo 123', // solo si atiendes en un local
+    addressLocality: "Lima", // ciudad o distrito
+    addressRegion: "Lima", // región
+    addressCountry: "PE", // código ISO del país
   },
-  areaServed: AREA_SERVED,
-  openingHoursSpecification: [
-    hours(WEEKDAYS, "09:00", "13:00"),
-    hours(WEEKDAYS, "14:00", "19:00"),
-    hours(["Saturday"], "09:00", "13:00"),
+  areaServed: [
+    { "@type": "City", name: "Lima" },
+    { "@type": "Country", name: "Perú" },
   ],
-  hasMap: "https://www.google.com/maps?cid=956738372448995822",
+  // geo: { // solo si atiendes en un local
+  //   '@type': 'GeoCoordinates',
+  //   latitude: -12.0464, // EJEMPLO: clic derecho en Google Maps
+  //   longitude: -77.0428,
+  // },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "13:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "14:00",
+      closes: "19:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"], // domingo cerrado
+      opens: "09:00",
+      closes: "13:00",
+    },
+  ],
+  hasMap: "https://www.google.com/maps?cid=956738372448995822", // ficha de Google Maps
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    telephone: PHONE,
-    email: EMAIL,
-    url: `https://wa.me/${WHATSAPP_NUMBER}`,
+    telephone: "+51936803108",
+    email: "juanrasoftware@gmail.com",
+    url: "https://wa.me/51936803108",
     areaServed: "PE",
     availableLanguage: "es",
   },
-  sameAs: SOCIAL,
-  founder: ref(PERSON_ID),
+  sameAs: [
+    "https://www.instagram.com/juanra_software",
+    "https://www.tiktok.com/@juanrasoftware",
+  ],
+  founder: { "@id": "https://juanrasoftware.lat/#person" },
   knowsLanguage: "es",
-  // Resumen de servicios. Cuando uno tenga página propia, agrega su `path`
-  // y en esa página usa `service()` con el detalle.
+  // --- Servicios · OPCIÓN A: hasOfferCatalog --------------------------------
+  // Solo para servicios que NO tienen página propia. Va DENTRO del negocio.
+  // Páginas web y menús digitales ya tienen la suya: están en la OPCIÓN B
+  // (abajo) y no se repiten aquí.
+  // Cuando "sistemas a medida" tenga su página, pásalo a la OPCIÓN B y borra
+  // este bloque.
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Servicios",
     itemListElement: [
       {
-        name: "Páginas web para negocios",
-        path: "/paginas-web/",
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Sistemas de gestión y logística a medida",
+          description:
+            "Paneles administrativos, reservas, pedidos y control de stock y ventas.",
+        },
       },
-      {
-        name: "Menús digitales para negocios",
-        path: "/menus-digitales/",
-      },
-      {
-        name: "Sistemas de gestión y logística a medida",
-        description:
-          "Paneles administrativos, reservas, pedidos y control de stock y ventas.",
-      },
-    ].map(({ name, description, path }) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        ...(path && { "@id": `${abs(path)}#service`, url: abs(path) }),
-        name,
-        description,
-      },
-    })),
+    ],
   },
 };
 
 /*
  * ─── PERSONA ─────────────────────────────────────────────────────────────────
+ * Quién está detrás del negocio. Solo si la marca es personal.
  */
-export const person: Node = {
+export const person = {
   "@type": "Person",
-  "@id": PERSON_ID,
+  "@id": "https://juanrasoftware.lat/#person",
   name: "Juanra",
   jobTitle: "Desarrollador web",
-  url: SITE_URL,
-  worksFor: ref(BUSINESS_ID),
+  url: "https://juanrasoftware.lat/",
+  worksFor: { "@id": "https://juanrasoftware.lat/#business" },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lima",
     addressCountry: "PE",
   },
-  sameAs: [...SOCIAL, "https://www.linkedin.com/in/juan-ramirez-developer"],
+  sameAs: [
+    "https://www.instagram.com/juanra_software",
+    "https://www.tiktok.com/@juanrasoftware",
+    "https://www.linkedin.com/in/juan-ramirez-developer",
+  ],
 };
 
 /*
- * ─── SITIO WEB ───────────────────────────────────────────────────────────────
- * `name` es el nombre que Google muestra en vez de la URL.
+ * ─── APP ─────────────────────────────────────────────────────────────────────
+ * No se usa en este sitio: aquí se venden servicios, no una app.
+ * Ejemplo completo en barra-bodega-landing/src/config/jsonld.ts
  */
-export const website: Node = {
+
+/*
+ * ─── WEBSITE ─────────────────────────────────────────────────────────────────
+ */
+export const website = {
   "@type": "WebSite",
-  "@id": WEBSITE_ID,
-  name: "juanra software",
-  alternateName: ["Juanra Software", "juanrasoftware", "juanra"],
-  url: SITE_URL,
-  inLanguage: "es-PE",
-  publisher: ref(BUSINESS_ID),
+  "@id": "https://juanrasoftware.lat/#website", // id único
+  name: "juanra software", // nombre que Google muestra en vez de la URL
+  alternateName: ["Juanra Software", "juanrasoftware", "juanra"], // otras formas de escribirlo
+  url: "https://juanrasoftware.lat/", // la home, con barra final
+  inLanguage: "es-PE", // idioma del sitio
+  publisher: { "@id": "https://juanrasoftware.lat/#business" }, // enlaza al negocio por su @id
 };
 
 /*
- * ─── SERVICIO ────────────────────────────────────────────────────────────────
- * Para páginas de un solo servicio. `options` son sus planes; `id` es el ancla
- * de cada card dentro de la página.
+ * ─── WEBPAGE ─────────────────────────────────────────────────────────────────
+ * Una por página. `name` y `description` no van aquí: cada página agrega los
+ * suyos (los mismos del <title> y la meta description) para no escribirlos dos veces.
+ *
+ * primaryImageOfPage: imagen que preferimos como miniatura en Google.
  */
-interface ServiceInput {
-  pathname: string;
-  name: string;
-  serviceType: string;
-  description: string;
-  options?: { id: string; name: string; description: string }[];
-}
+const primaryImageOfPage = {
+  "@type": "ImageObject",
+  url: "https://juanrasoftware.lat/og-image.jpg",
+  width: 1200,
+  height: 630,
+};
 
-export const service = ({
-  pathname,
-  name,
-  serviceType,
-  description,
-  options = [],
-}: ServiceInput): Node => {
-  const url = abs(pathname);
-  return {
+export const webpages = [
+  {
+    "@type": "WebPage",
+    "@id": "https://juanrasoftware.lat/#webpage",
+    url: "https://juanrasoftware.lat/",
+    inLanguage: "es-PE",
+    isPartOf: { "@id": "https://juanrasoftware.lat/#website" },
+    about: { "@id": "https://juanrasoftware.lat/#business" },
+    primaryImageOfPage,
+  },
+  {
+    "@type": "WebPage",
+    "@id": "https://juanrasoftware.lat/paginas-web/#webpage",
+    url: "https://juanrasoftware.lat/paginas-web/",
+    inLanguage: "es-PE",
+    isPartOf: { "@id": "https://juanrasoftware.lat/#website" },
+    breadcrumb: { "@id": "https://juanrasoftware.lat/paginas-web/#breadcrumb" },
+    mainEntity: { "@id": "https://juanrasoftware.lat/paginas-web/#service" }, // el servicio de esta página
+    primaryImageOfPage,
+  },
+  {
+    "@type": "WebPage",
+    "@id": "https://juanrasoftware.lat/menus-digitales/#webpage",
+    url: "https://juanrasoftware.lat/menus-digitales/",
+    inLanguage: "es-PE",
+    isPartOf: { "@id": "https://juanrasoftware.lat/#website" },
+    breadcrumb: {
+      "@id": "https://juanrasoftware.lat/menus-digitales/#breadcrumb",
+    },
+    mainEntity: {
+      "@id": "https://juanrasoftware.lat/menus-digitales/#service",
+    },
+    primaryImageOfPage,
+  },
+  {
+    "@type": "WebPage",
+    "@id": "https://juanrasoftware.lat/politicas-de-privacidad/#webpage",
+    url: "https://juanrasoftware.lat/politicas-de-privacidad/",
+    inLanguage: "es-PE",
+    isPartOf: { "@id": "https://juanrasoftware.lat/#website" },
+    breadcrumb: {
+      "@id": "https://juanrasoftware.lat/politicas-de-privacidad/#breadcrumb",
+    },
+  },
+  {
+    "@type": "WebPage",
+    "@id": "https://juanrasoftware.lat/terminos-de-servicio/#webpage",
+    url: "https://juanrasoftware.lat/terminos-de-servicio/",
+    inLanguage: "es-PE",
+    isPartOf: { "@id": "https://juanrasoftware.lat/#website" },
+    breadcrumb: {
+      "@id": "https://juanrasoftware.lat/terminos-de-servicio/#breadcrumb",
+    },
+  },
+];
+
+/*
+ * ─── BREADCRUMBLIST ──────────────────────────────────────────────────────────
+ * Ruta de navegación que Google muestra en el resultado en vez de la URL:
+ *   juanrasoftware.lat › Páginas web
+ * Es el CAMINO hasta una página, NO la lista de todas tus páginas: un bloque por
+ * cada página interna (no en la home). Un tercer nivel solo va si la página está
+ * dentro de otra, por ejemplo: Inicio › Páginas web › Landing para restaurantes.
+ * El @id, el último `item` y la página deben ser la MISMA dirección.
+ */
+
+export const breadcrumblists = [
+  // Páginas web: Inicio › Páginas web
+  {
+    "@type": "BreadcrumbList",
+    "@id": "https://juanrasoftware.lat/paginas-web/#breadcrumb",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1, // orden, empieza en 1
+        name: "Inicio", // texto que se muestra
+        item: "https://juanrasoftware.lat/", // URL absoluta
+      },
+      {
+        "@type": "ListItem",
+        position: 2, // la página actual, siempre la última
+        name: "Páginas web",
+        item: "https://juanrasoftware.lat/paginas-web/",
+      },
+    ],
+  },
+  // Menús digitales: Inicio › Menús digitales
+  {
+    "@type": "BreadcrumbList",
+    "@id": "https://juanrasoftware.lat/menus-digitales/#breadcrumb",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: "https://juanrasoftware.lat/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Menús digitales",
+        item: "https://juanrasoftware.lat/menus-digitales/",
+      },
+    ],
+  },
+  // Políticas de privacidad: Inicio › Políticas de privacidad
+  {
+    "@type": "BreadcrumbList",
+    "@id": "https://juanrasoftware.lat/politicas-de-privacidad/#breadcrumb",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: "https://juanrasoftware.lat/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Políticas de privacidad",
+        item: "https://juanrasoftware.lat/politicas-de-privacidad/",
+      },
+    ],
+  },
+  // Términos de servicio: Inicio › Términos de servicio
+  {
+    "@type": "BreadcrumbList",
+    "@id": "https://juanrasoftware.lat/terminos-de-servicio/#breadcrumb",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: "https://juanrasoftware.lat/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Términos de servicio",
+        item: "https://juanrasoftware.lat/terminos-de-servicio/",
+      },
+    ],
+  },
+];
+
+/*
+ * ─── SERVICIOS · OPCIÓN B: Service suelto ───────────────────────────────────
+ * Úsala cuando cada servicio tiene SU PROPIA página (/paginas-web/,
+ * /menus-digitales/...).
+ *
+ * Para agregar otro servicio:
+ * 1. Copia un bloque { ... } de esta lista y cambia sus datos (sobre todo @id
+ *    y url, que deben ser únicos).
+ * 2. Haz lo mismo en `webpages` y `breadcrumblists`.
+ *
+ * Uso en el @graph de la página de cada servicio (solo el suyo):
+ *   const service = services.find((s) => s.url.endsWith("/paginas-web/"));
+ *   "@graph": [localBusiness, person, website, webpage, breadcrumblist, service]
+ */
+export const services = [
+  {
     "@type": "Service",
-    "@id": `${url}#service`,
-    name,
-    serviceType,
-    description,
-    url,
-    image: abs("/og-image.jpg"),
-    provider: ref(BUSINESS_ID),
-    areaServed: AREA_SERVED,
-    ...(options.length > 0 && {
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: `Opciones de ${name.toLowerCase()}`,
-        itemListElement: options.map((option) => ({
+    "@id": "https://juanrasoftware.lat/paginas-web/#service", // id único por servicio
+    name: "Páginas web para negocios", // nombre del servicio
+    serviceType: "Diseño y desarrollo de páginas web", // categoría general
+    description:
+      "Página web de una sola página o sitio web con varias páginas para negocios en Lima, con diseño a medida, SEO básico y WhatsApp.",
+    provider: { "@id": "https://juanrasoftware.lat/#business" }, // quién lo ofrece
+    areaServed: [
+      { "@type": "City", name: "Lima" },
+      { "@type": "Country", name: "Perú" },
+    ],
+    url: "https://juanrasoftware.lat/paginas-web/",
+    image: "https://juanrasoftware.lat/og-image.jpg",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Planes de páginas web",
+      itemListElement: [
+        {
           "@type": "Offer",
-          url: `${url}#${option.id}`,
+          url: "https://juanrasoftware.lat/paginas-web/#una-pagina",
           itemOffered: {
             "@type": "Service",
-            name: option.name,
-            description: option.description,
+            name: "Página web de una sola página (landing page)",
+            description:
+              "Todo tu negocio en una página que se recorre de arriba a abajo y termina en tu WhatsApp.",
           },
-        })),
-      },
-    }),
-  };
-};
-
-/*
- * ─── GRAFO DE CADA PÁGINA ────────────────────────────────────────────────────
- * - `breadcrumb`: nombre de la página en la ruta "Inicio › ...". No va en el inicio.
- * - `mainEntity`: de qué trata la página (por ejemplo, un `service()`).
- */
-interface PageInput {
-  pathname: string;
-  title: string;
-  description: string;
-  breadcrumb?: string;
-  mainEntity?: Node;
-}
-
-export const pageGraph = ({
-  pathname,
-  title,
-  description,
-  breadcrumb,
-  mainEntity,
-}: PageInput): Node => {
-  const url = abs(pathname);
-  const breadcrumbId = `${url}#breadcrumb`;
-
-  const webpage: Node = {
-    "@type": "WebPage",
-    "@id": `${url}#webpage`,
-    url,
-    name: title,
-    description,
-    inLanguage: "es-PE",
-    isPartOf: ref(WEBSITE_ID),
-    about: ref(BUSINESS_ID),
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: abs("/og-image.jpg"),
-      width: 1200,
-      height: 630,
+        },
+        {
+          "@type": "Offer",
+          url: "https://juanrasoftware.lat/paginas-web/#sitio-web",
+          itemOffered: {
+            "@type": "Service",
+            name: "Sitio web con varias páginas",
+            description:
+              "Una página para cada tema: inicio, servicios, nosotros, contacto y las que tu negocio necesite.",
+          },
+        },
+      ],
     },
-    ...(breadcrumb && { breadcrumb: ref(breadcrumbId) }),
-    ...(mainEntity && { mainEntity: ref(String(mainEntity["@id"])) }),
-  };
-
-  const breadcrumbList: Node = {
-    "@type": "BreadcrumbList",
-    "@id": breadcrumbId,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: breadcrumb, item: url },
+  },
+  {
+    "@type": "Service",
+    "@id": "https://juanrasoftware.lat/menus-digitales/#service",
+    name: "Menús digitales para negocios",
+    serviceType: "Diseño y desarrollo de menús y catálogos digitales",
+    description:
+      "Menú digital para restaurantes y catálogo para tiendas en Lima, con fotos, precios y carrito que envía el pedido a WhatsApp.",
+    provider: { "@id": "https://juanrasoftware.lat/#business" },
+    areaServed: [
+      { "@type": "City", name: "Lima" },
+      { "@type": "Country", name: "Perú" },
     ],
-  };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      localBusiness,
-      person,
-      website,
-      webpage,
-      ...(breadcrumb ? [breadcrumbList] : []),
-      ...(mainEntity ? [mainEntity] : []),
-    ],
-  };
-};
+    url: "https://juanrasoftware.lat/menus-digitales/",
+    image: "https://juanrasoftware.lat/og-image.jpg",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Planes de menús digitales",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          url: "https://juanrasoftware.lat/menus-digitales/#esencial",
+          itemOffered: {
+            "@type": "Service",
+            name: "Menú digital Esencial (15 productos)",
+            description:
+              "Tu carta o catálogo en línea, con fotos, precios y pedidos que llegan directo a tu WhatsApp.",
+          },
+        },
+        {
+          "@type": "Offer",
+          url: "https://juanrasoftware.lat/menus-digitales/#profesional",
+          itemOffered: {
+            "@type": "Service",
+            name: "Menú digital Profesional (35 productos)",
+            description:
+              "Un menú o catálogo que manejas tú: cambias precios, fotos y stock desde tu propio panel.",
+          },
+        },
+      ],
+    },
+  },
+];

@@ -7,18 +7,29 @@ import Projects from "../components/projects.astro";
 import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
 import Footer from "../components/footer.astro";
-import { pageGraph } from "../config/jsonld";
+import {
+  localBusiness,
+  person,
+  website,
+  webpages,
+} from "../config/jsonld";
 import "../styles/global.css";
 
 const title = "juanra software | Diseño de páginas web en Lima";
 const description =
   "Páginas web, menús digitales y sistemas a medida en Lima, Perú, con SEO y WhatsApp. Hablas directo conmigo. Cotiza gratis.";
 
-const jsonLd = pageGraph({
-  pathname: Astro.url.pathname,
-  title,
-  description,
-});
+// Datos estructurados: se editan en config/jsonld.ts
+const webpage = webpages.find((w) => w.url === "https://juanrasoftware.lat/");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    localBusiness,
+    person,
+    website,
+    { ...webpage, name: title, description },
+  ],
+};
 ---
 
 <!doctype html>

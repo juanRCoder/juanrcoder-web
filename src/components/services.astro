@@ -218,10 +218,9 @@ const solutions = [
             {solution.plansUrl ? (
               <a
                 href={solution.plansUrl}
-                aria-label={`Ver planes de ${solution.title.join(" ").toLowerCase()}`}
                 class={`group/plans h-8 max-md:h-11 self-center inline-flex items-center gap-2 px-3 text-[14px]/[20px] font-semibold font-['Instrument_Sans',system-ui,sans-serif] hover:underline underline-offset-4 ${solution.theme.plansLink}`}
               >
-                Ver planes →
+                Ver planes de {solution.title.join(" ").toLowerCase()} →
               </a>
             ) : (
               // Mismo alto que el enlace: mantiene los botones alineados entre cards.

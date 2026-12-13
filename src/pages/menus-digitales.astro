@@ -9,7 +9,14 @@ import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
 import Footer from "../components/footer.astro";
 import type { Plan } from "../config/plans";
-import { pageGraph, service } from "../config/jsonld";
+import {
+  localBusiness,
+  person,
+  website,
+  webpages,
+  breadcrumblists,
+  services,
+} from "../config/jsonld";
 
 const WA_PAGE_MESSAGE =
   "¡Hola Juanra! 👋 Me interesa un menú o catálogo digital para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?";
@@ -32,7 +39,6 @@ const plans: Plan[] = [
     number: "01",
     category: "15 PRODUCTOS",
     title: "PLAN ESENCIAL",
-    schemaName: "Menú digital Esencial (15 productos)",
     description:
       "Tu carta o catálogo en línea, con fotos, precios y pedidos que llegan directo a tu WhatsApp.",
     idealFor: "Negocios con una carta corta que cambia poco.",
@@ -55,7 +61,6 @@ const plans: Plan[] = [
     number: "02",
     category: "35 PRODUCTOS",
     title: "PLAN PROFESIONAL",
-    schemaName: "Menú digital Profesional (35 productos)",
     description:
       "Un menú o catálogo que manejas tú: cambias precios, fotos y stock desde tu propio panel.",
     idealFor:
@@ -114,24 +119,23 @@ const faqs = [
   },
 ];
 
-const { pathname } = Astro.url;
-const jsonLd = pageGraph({
-  pathname,
-  title,
-  description,
-  breadcrumb: "Menús digitales",
-  mainEntity: service({
-    pathname,
-    name: "Menús digitales para negocios",
-    serviceType: "Diseño y desarrollo de menús y catálogos digitales",
-    description,
-    options: plans.map(({ id, schemaName, description }) => ({
-      id,
-      name: schemaName,
-      description,
-    })),
-  }),
-});
+// Datos estructurados: se editan en config/jsonld.ts
+const webpage = webpages.find((w) => w.url.endsWith("/menus-digitales/"));
+const breadcrumblist = breadcrumblists.find((b) =>
+  b["@id"].includes("/menus-digitales/"),
+);
+const service = services.find((s) => s.url.endsWith("/menus-digitales/"));
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    localBusiness,
+    person,
+    website,
+    { ...webpage, name: title, description },
+    breadcrumblist,
+    service,
+  ],
+};
 ---
 
 <ServiceLayout title={title} description={description} jsonLd={jsonLd}>
