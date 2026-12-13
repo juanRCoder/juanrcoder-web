@@ -1,0 +1,147 @@
+---
+// Hero de las páginas de servicio. Variante del hero del inicio: misma foto y
+// colores, pero con la laptop visible a la derecha.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Button from "./ui/Button.astro";
+import { whatsappUrl } from "../config/whatsapp";
+import defaultImage from "../assets/hero_image_1.webp";
+
+interface Props {
+  breadcrumb: string;
+  heading: string;
+  highlight: string; // segunda línea del título, en verde
+  description: string;
+  note: string; // texto pequeño arriba a la derecha
+  ctaLabel: string;
+  ctaMessage: string; // mensaje de WhatsApp
+  stats: { value: string; label: string }[];
+  plans: { id: string; number: string; title: string }[];
+  image?: ImageMetadata;
+}
+
+const {
+  breadcrumb,
+  heading,
+  highlight,
+  description,
+  note,
+  ctaLabel,
+  ctaMessage,
+  stats,
+  plans,
+  image = defaultImage,
+} = Astro.props;
+---
+
+<section
+  aria-labelledby="servicio-title"
+  class="w-full min-h-svh md:min-h-[max(40rem,100svh)] flex flex-col gap-8 px-6 pt-24 pb-6 md:px-16 md:pt-30 md:pb-8 overflow-hidden relative bg-[#0B0D09]"
+>
+  <Image
+    src={image}
+    alt=""
+    widths={[640, 1024]}
+    sizes="100vw"
+    format="webp"
+    quality={80}
+    priority
+    class="absolute inset-0 w-full h-full object-cover object-[62%_50%] pointer-events-none select-none"
+  />
+  <div class="absolute inset-0 bg-[linear-gradient(180deg,#0B0D09F2_0%,#0B0D09CC_55%,#0B0D09D9_100%)] lg:bg-[linear-gradient(90deg,#0B0D09F7_0%,#0B0D09E0_40%,#0B0D0933_75%,#0B0D0966_100%)]" />
+  {/* Oscurece la parte baja para que el texto y las cifras se lean sobre la mesa. */}
+  <div class="hidden lg:block absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-[#0B0D09] via-[#0B0D09CC] to-transparent" />
+
+  <p
+    data-aos="fade-up"
+    data-aos-delay={150}
+    class="hidden sm:block w-full max-w-360 mx-auto text-right text-[10px]/[16px] md:text-[11px]/[16px] text-[#C9CDC0] uppercase tracking-[1.4px] md:tracking-[2px] font-['Geist_Mono',system-ui,sans-serif] relative"
+  >
+    {note}
+  </p>
+
+  <div class="w-full max-w-310 mx-auto my-auto flex flex-col gap-4 md:gap-6.5 items-start relative">
+    <nav
+      aria-label="Ruta de navegación"
+      data-aos="fade-up"
+      data-aos-delay={150}
+    >
+      <ol class="flex gap-2 text-[11px]/[normal] md:text-[12px]/[normal] text-[#A7AC9F] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.6px]">
+        <li>
+          <a href="/" class="hover:text-[#F5F6EF] hover:underline">
+            Inicio
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <span aria-current="page" class="text-[#ddff75]">
+            {breadcrumb}
+          </span>
+        </li>
+      </ol>
+    </nav>
+    <h1
+      id="servicio-title"
+      data-aos="fade-up"
+      data-aos-delay={300}
+      class="text-[48px]/[1.1] sm:text-[64px]/[1.1] lg:text-[92px]/[85px] text-[#F5F6EF] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold"
+    >
+      {heading} <br class="hidden md:block" />
+      <span data-aos="fade-up" data-aos-delay={400} class="text-[#ddff75]">
+        {highlight}
+      </span>
+    </h1>
+    <p
+      data-aos="fade-up"
+      data-aos-delay={450}
+      class="text-[16px]/[24px] md:text-[19px]/[29px] w-full max-w-145 text-[#EDEFE6] font-['Instrument_Sans',system-ui,sans-serif]"
+    >
+      {description}
+    </p>
+    <div data-aos="fade-up" data-aos-delay={450} class="mt-4 md:mt-0">
+      <Button
+        label={ctaLabel}
+        href={whatsappUrl(ctaMessage)}
+        target="_blank"
+        class="bg-[#ddff75] hover:bg-[#b0d941] hover:shadow-[0_8px_25px_-8px_rgba(199,241,75,0.5)] text-[#121507] hover:-translate-y-px px-7.5! py-4! font-['Instrument_Sans',system-ui,sans-serif]"
+      />
+    </div>
+  </div>
+
+  <div class="w-full max-w-360 mx-auto relative">
+    <dl
+      data-aos="fade-up"
+      data-aos-delay={500}
+      class="flex justify-between sm:justify-end gap-5 sm:gap-8"
+    >
+      {stats.map((stat) => (
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-[9px]/[13px] sm:text-[10px]/[14px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.8px] sm:tracking-[1.2px] uppercase">
+            {stat.label}
+          </dt>
+          <dd class="text-[36px]/[36px] md:text-[40px]/[40px] text-[#F5F6EF] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold">
+            {stat.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="w-full pt-4 border-t border-[#F5F6EF33] relative">
+    <ul
+      role="list"
+      class="w-full max-w-360 mx-auto flex flex-wrap justify-between gap-x-6 gap-y-2 text-[10px]/[16px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.2px]"
+    >
+      {plans.map((plan) => (
+        <li>
+          <a
+            href={`#${plan.id}`}
+            class="hover:text-[#ddff75] transition-colors"
+          >
+            {plan.number} — {plan.title} ↓
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

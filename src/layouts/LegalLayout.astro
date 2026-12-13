@@ -3,6 +3,7 @@ import SEO from "../components/SEO.astro";
 import "../styles/global.css";
 import logoImage from "../assets/logo1.webp";
 import { Image } from "astro:assets";
+import { pageGraph } from "../config/jsonld";
 
 interface Props {
   title: string;
@@ -11,6 +12,13 @@ interface Props {
 }
 
 const { title, description, updated } = Astro.props;
+const pageTitle = `${title} | juanra software`;
+const jsonLd = pageGraph({
+  pathname: Astro.url.pathname,
+  title: pageTitle,
+  description,
+  breadcrumb: title,
+});
 ---
 
 <!doctype html>
@@ -28,13 +36,15 @@ const { title, description, updated } = Astro.props;
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
     />
-    <SEO title={`${title} | juanra software`} description={description} />
+    <SEO title={pageTitle} description={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-[#EFF1EA] flex flex-col min-h-screen overflow-x-hidden">
     <header class="sticky top-0 z-50 bg-[#0B0D09]/75 backdrop-blur-md w-full">
       <div class="max-w-360 mx-auto px-6 md:px-16 py-4 flex justify-between items-center">
         <a
           href="/"
+          data-home-link
           class="flex gap-2.5 items-center"
           aria-label="juanra software, ir al inicio"
         >
@@ -77,6 +87,20 @@ const { title, description, updated } = Astro.props;
           </a>
           <span aria-hidden="true">·</span>
           <a
+            href="/paginas-web/"
+            class="underline underline-offset-4 hover:text-[#C7F14B]"
+          >
+            Páginas web
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="/menus-digitales/"
+            class="underline underline-offset-4 hover:text-[#C7F14B]"
+          >
+            Menús digitales
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
             href="/politicas-de-privacidad/"
             class="underline underline-offset-4 hover:text-[#C7F14B]"
           >
@@ -103,3 +127,7 @@ const { title, description, updated } = Astro.props;
     </footer>
   </body>
 </html>
+
+<script>
+  import "../js/homeLink.js";
+</script>

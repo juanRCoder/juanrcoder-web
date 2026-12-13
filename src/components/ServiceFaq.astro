@@ -1,0 +1,71 @@
+---
+// Preguntas frecuentes de las páginas de servicio, con título sticky en escritorio.
+import Button from "./ui/Button.astro";
+import { whatsappUrl } from "../config/whatsapp";
+
+interface Props {
+  faqs: { question: string; answer: string }[];
+  contactMessage: string; // mensaje de WhatsApp
+}
+
+const { faqs, contactMessage } = Astro.props;
+---
+
+<section aria-labelledby="preguntas-title" class="w-full">
+  <div class="max-w-360 mx-auto w-full flex flex-col gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:flex-row lg:gap-16 xl:px-16 xl:py-22">
+    <header class="flex flex-col gap-4 xl:gap-5 lg:w-2/5 lg:sticky lg:top-32 lg:self-start">
+      <p class="text-[11px]/[normal] text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px]">
+        ANTES DE COTIZAR
+      </p>
+      <h2
+        id="preguntas-title"
+        data-aos="fade-up"
+        class="text-[48px]/[44px] sm:text-[56px]/[50px] xl:text-[64px]/[58px] text-[#0D0F0B] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold"
+      >
+        RESOLVEMOS TUS DUDAS
+      </h2>
+      <p
+        data-aos="fade-up"
+        data-aos-delay={100}
+        class="text-[16px]/[25px] w-full max-w-100 text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif]"
+      >
+        ¿No encuentras tu pregunta? Escríbeme por WhatsApp y te respondo yo
+        mismo, sin compromiso.
+      </p>
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <Button
+          label="Contáctame ↗"
+          href={whatsappUrl(contactMessage)}
+          target="_blank"
+          aria-label="Contáctame por WhatsApp"
+          class="bg-[#0D0F0B] text-[#F5F6EF] hover:bg-[#25291F] hover:-translate-y-px py-3! font-['Instrument_Sans',system-ui,sans-serif]"
+        />
+      </div>
+    </header>
+    <div class="flex-1 border-b border-[#D2D6C8] font-['Instrument_Sans',system-ui,sans-serif]">
+      {faqs.map((faq, index) => (
+        <details
+          data-aos="fade-up"
+          data-aos-delay={index * 100}
+          class="group border-t border-[#D2D6C8]"
+          open={index === 0}
+        >
+          <summary class="flex justify-between items-center gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-[#0D0F0B]">
+            <h3 class="text-[17px]/[24px] font-semibold text-[#0D0F0B]">
+              {faq.question}
+            </h3>
+            <span
+              aria-hidden="true"
+              class="text-[24px]/[24px] text-[#0D0F0B] transition-transform duration-200 group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <p class="pb-6 max-w-160 text-[16px]/[26px] text-[#5C6158]">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

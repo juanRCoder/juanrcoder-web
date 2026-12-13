@@ -1,0 +1,162 @@
+---
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import ServiceHero from "../components/ServiceHero.astro";
+import ServicePlans from "../components/ServicePlans.astro";
+import Projects from "../components/projects.astro";
+import ServiceFaq from "../components/ServiceFaq.astro";
+import HowWorks from "../components/howWorks.astro";
+import Cta from "../components/cta.astro";
+import Footer from "../components/footer.astro";
+import type { Plan } from "../config/plans";
+import { pageGraph, service } from "../config/jsonld";
+
+const WA_PAGE_MESSAGE =
+  "¡Hola Juanra! 👋 Me interesa un menú o catálogo digital para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?";
+
+const WA_QUESTION_MESSAGE =
+  "¡Hola Juanra! 👋 Tengo una duda sobre los menús digitales para mi negocio.";
+
+const title = "Menú digital para restaurantes en Lima | juanra software";
+const description =
+  "Menú digital para restaurantes y catálogo para tiendas en Lima, con fotos, precios y carrito que envía el pedido a tu WhatsApp. Planes de 15 y 35 productos.";
+
+const stats = [
+  { value: "14", label: "Días de entrega" },
+  { value: "0", label: "Apps por descargar" },
+];
+
+const plans: Plan[] = [
+  {
+    id: "esencial",
+    number: "01",
+    category: "15 PRODUCTOS",
+    title: "PLAN ESENCIAL",
+    schemaName: "Menú digital Esencial (15 productos)",
+    description:
+      "Tu carta o catálogo en línea, con fotos, precios y pedidos que llegan directo a tu WhatsApp.",
+    idealFor: "Negocios con una carta corta que cambia poco.",
+    features: [
+      "15 productos cargados",
+      "Productos adicionales con costo extra",
+      "Categorías y buscador",
+      "Carrito con pedido a WhatsApp",
+      "Diseño 100% responsive",
+      "Fotos optimizadas",
+      "1 ronda de cambios",
+    ],
+    quoteLabel: "Cotizar plan Esencial ↗",
+    quoteMessage:
+      "¡Hola Juanra! 👋 Me interesa el plan Esencial de menú digital (15 productos). ¿Me cuentas cómo funciona y cuánto costaría?",
+    theme: "dark",
+  },
+  {
+    id: "profesional",
+    number: "02",
+    category: "35 PRODUCTOS",
+    title: "PLAN PROFESIONAL",
+    schemaName: "Menú digital Profesional (35 productos)",
+    description:
+      "Un menú o catálogo que manejas tú: cambias precios, fotos y stock desde tu propio panel.",
+    idealFor:
+      "Restaurantes y tiendas que actualizan precios o productos seguido.",
+    features: [
+      "Todo lo del plan Esencial",
+      "35 productos cargados",
+      "Panel para que actualices solo",
+      "Variantes (talla, color) y stock",
+      "SEO de productos + Google Maps",
+      "Capacitación y respaldo inicial",
+      "3 rondas de cambios",
+    ],
+    quoteLabel: "Cotizar plan Profesional ↗",
+    quoteMessage:
+      "¡Hola Juanra! 👋 Me interesa el plan Profesional de menú digital (35 productos). ¿Me cuentas cómo funciona y cuánto costaría?",
+    theme: "lime",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Qué diferencia hay entre los dos planes?",
+    answer:
+      "El plan Esencial trae 15 productos ya cargados y es para cartas que cambian poco. El Profesional trae 35 y suma un panel para que actualices todo tú mismo, además de variantes, stock y SEO de productos.",
+  },
+  {
+    question: "¿Cómo me llegan los pedidos?",
+    answer:
+      "Tu cliente elige sus productos, los agrega al carrito y te envía el pedido por WhatsApp. Tú lo confirmas en el mismo chat.",
+  },
+  {
+    question: "¿Mis clientes tienen que descargar una aplicación?",
+    answer:
+      "No. El menú se abre en el navegador del celular desde un enlace, que puedes compartir por WhatsApp o en tus redes.",
+  },
+  {
+    question: "¿Puedo cambiar los precios yo mismo?",
+    answer:
+      "Con el plan Profesional, sí: entras a tu panel y cambias precios, fotos y stock cuando quieras. También te enseño a usarlo. Con el plan Esencial me escribes y hago el cambio: incluye 1 ronda y las siguientes se cotizan aparte.",
+  },
+  {
+    question: "¿Y si tengo más productos que los del plan?",
+    answer:
+      "Se agregan con un costo extra. Cuéntame cuántos tienes y lo incluyo en tu cotización.",
+  },
+  {
+    question: "¿Cuánto demora un menú digital?",
+    answer:
+      "Entre 1 y 14 días aproximadamente, según la cantidad de productos. Ayuda mucho que me entregues a tiempo tu lista de precios, fotos y logo.",
+  },
+  {
+    question: "¿Cómo se paga?",
+    answer:
+      "Con un adelanto del 50% para iniciar y el saldo según el cronograma acordado. Puedes pagar por Yape o depósito.",
+  },
+];
+
+const { pathname } = Astro.url;
+const jsonLd = pageGraph({
+  pathname,
+  title,
+  description,
+  breadcrumb: "Menús digitales",
+  mainEntity: service({
+    pathname,
+    name: "Menús digitales para negocios",
+    serviceType: "Diseño y desarrollo de menús y catálogos digitales",
+    description,
+    options: plans.map(({ id, schemaName, description }) => ({
+      id,
+      name: schemaName,
+      description,
+    })),
+  }),
+});
+---
+
+<ServiceLayout title={title} description={description} jsonLd={jsonLd}>
+  <Navbar />
+  <main class="w-full">
+    <ServiceHero
+      breadcrumb="Menús digitales"
+      heading="MENÚS DIGITALES QUE RECIBEN"
+      highlight="PEDIDOS POR WHATSAPP"
+      description="Tu carta o catálogo con fotos y precios, en un enlace que tus clientes abren desde el celular. Para restaurantes, cafeterías y tiendas de Lima."
+      note="15 o 35 productos cargados · Pedidos a tu WhatsApp"
+      ctaLabel="Cotizar mi menú digital ↗"
+      ctaMessage={WA_PAGE_MESSAGE}
+      stats={stats}
+      plans={plans}
+    />
+    <ServicePlans
+      eyebrow="01 — DOS OPCIONES"
+      heading="PLANES ACTIVOS"
+      plans={plans}
+    />
+    <Projects />
+    <ServiceFaq faqs={faqs} contactMessage={WA_QUESTION_MESSAGE} />
+    <HowWorks />
+    <Cta />
+  </main>
+  <Footer />
+</ServiceLayout>

@@ -1,0 +1,154 @@
+---
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Projects from "../components/projects.astro";
+import HowWorks from "../components/howWorks.astro";
+import Cta from "../components/cta.astro";
+import Footer from "../components/footer.astro";
+import ServiceHero from "../components/ServiceHero.astro";
+import ServicePlans from "../components/ServicePlans.astro";
+import ServiceFaq from "../components/ServiceFaq.astro";
+import type { Plan } from "../config/plans";
+import { pageGraph, service } from "../config/jsonld";
+
+const WA_PAGE_MESSAGE =
+  "¡Hola Juanra! 👋 Me interesa una página web para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?";
+
+const WA_QUESTION_MESSAGE =
+  "¡Hola Juanra! 👋 Tengo una duda sobre las páginas web para mi negocio.";
+
+const title = "Páginas web para negocios en Lima | juanra software";
+const description =
+  "Elige una página web de una sola página o un sitio web con varias páginas para tu negocio en Lima. Diseño a medida, SEO básico y WhatsApp.";
+
+const stats = [
+  { value: "7", label: "Días de entrega" },
+  { value: "0", label: "Plantillas" },
+];
+
+const plans: Plan[] = [
+  {
+    id: "una-pagina",
+    number: "01",
+    category: "LANDING PAGE",
+    title: "PÁGINA WEB",
+    schemaName: "Página web de una sola página (landing page)",
+    description:
+      "Todo tu negocio en una página que se recorre de arriba a abajo y termina en tu WhatsApp.",
+    idealFor: "Campañas de publicidad, un servicio principal o tu primera web.",
+    features: [
+      "Diseño a medida, sin plantillas",
+      "Redacción persuasiva (copy)",
+      "SEO básico + Google Maps",
+      "Botón y link a WhatsApp",
+      "Formulario de contacto",
+      "Publicación y dominio incluidos",
+    ],
+    quoteLabel: "Cotizar una página web ↗",
+    quoteMessage:
+      "¡Hola Juanra! 👋 Me interesa una página web de una sola página para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?",
+    theme: "dark",
+  },
+  {
+    id: "sitio-web",
+    number: "02",
+    category: "VARIAS PÁGINAS",
+    title: "SITIO WEB COMPLETO",
+    schemaName: "Sitio web con varias páginas",
+    description:
+      "Una página para cada tema: inicio, servicios, nosotros, contacto y las que tu negocio necesite.",
+    idealFor:
+      "Negocios con varios servicios que quieren aparecer en Google por cada uno.",
+    features: [
+      "Todo lo que incluye una sola página",
+      "Menú para moverse entre páginas",
+      "Una página propia por servicio",
+      "Título y descripción para Google en cada página",
+      "Enlaces internos y mapa del sitio (sitemap)",
+    ],
+    quoteLabel: "Cotizar un sitio web ↗",
+    quoteMessage:
+      "¡Hola Juanra! 👋 Me interesa un sitio web con varias páginas para mi negocio. ¿Me cuentas cómo funciona y cuánto costaría?",
+    theme: "lime",
+  },
+];
+
+const faqs = [
+  {
+    question: "¿Qué diferencia hay entre una sola página y un sitio web?",
+    answer:
+      "En una sola página, toda la información está junta y el visitante baja hasta contactarte. En un sitio web, cada tema tiene su propia página y su propia dirección, y Google puede mostrar cada una por separado.",
+  },
+  {
+    question: "¿Cuál le conviene a mi negocio?",
+    answer:
+      "Si ofreces un servicio principal o vas a pagar publicidad, empieza con una sola página. Si ofreces varios servicios y quieres que te encuentren por cada uno, te conviene el sitio web.",
+  },
+  {
+    question: "¿Cuánto demora una página web?",
+    answer:
+      "Una sola página toma entre 1 y 7 días aproximadamente. El plazo de un sitio web depende de cuántas páginas tenga y lo definimos en el cronograma antes de empezar. En ambos casos cuenta que me entregues a tiempo tus textos, fotos y logo.",
+  },
+  {
+    question: "¿Mi página va a aparecer en Google?",
+    answer:
+      "La entrego con SEO básico y conectada a Google Maps, lista para que Google la encuentre. La posición depende de tu competencia y del tiempo, así que nadie puede garantizarte el primer lugar.",
+  },
+  {
+    question: "¿Cómo se paga?",
+    answer:
+      "Con un adelanto del 50% para iniciar y el saldo según el cronograma acordado. Puedes pagar por Yape o depósito.",
+  },
+  {
+    question: "¿Qué pasa si encuentro un error después de la entrega?",
+    answer:
+      "Lo corrijo sin costo durante los 30 días siguientes a la entrega final.",
+  },
+];
+
+const { pathname } = Astro.url;
+const jsonLd = pageGraph({
+  pathname,
+  title,
+  description,
+  breadcrumb: "Páginas web",
+  mainEntity: service({
+    pathname,
+    name: "Páginas web para negocios",
+    serviceType: "Diseño y desarrollo de páginas web",
+    description,
+    options: plans.map(({ id, schemaName, description }) => ({
+      id,
+      name: schemaName,
+      description,
+    })),
+  }),
+});
+---
+
+<ServiceLayout title={title} description={description} jsonLd={jsonLd}>
+  <Navbar />
+  <main class="w-full">
+    <ServiceHero
+      breadcrumb="Páginas web"
+      heading="PÁGINAS WEB QUE CONVIERTEN"
+      highlight="VISITAS EN CLIENTES"
+      description="Una página enfocada en un solo objetivo: que tu visitante te escriba, compre o deje sus datos. Perfecta para lanzar un producto o potenciar tus campañas de publicidad."
+      note="Entrega en 7 días · Dominio incluido"
+      ctaLabel="Cotizar mi página web ↗"
+      ctaMessage={WA_PAGE_MESSAGE}
+      stats={stats}
+      plans={plans}
+    />
+    <ServicePlans
+      eyebrow="01 — DOS OPCIONES"
+      heading="PLANES ACTIVOS"
+      plans={plans}
+    />
+    <Projects />
+    <ServiceFaq faqs={faqs} contactMessage={WA_QUESTION_MESSAGE} />
+    <HowWorks />
+    <Cta />
+  </main>
+  <Footer />
+</ServiceLayout>

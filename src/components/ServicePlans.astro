@@ -1,0 +1,135 @@
+---
+// Cards de planes de las páginas de servicio (dos por página).
+import Button from "./ui/Button.astro";
+import { whatsappUrl } from "../config/whatsapp";
+import type { Plan } from "../config/plans";
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  plans: Plan[];
+}
+
+const { eyebrow, heading, plans } = Astro.props;
+
+const themes = {
+  dark: {
+    card: "bg-[#0B0D09] border-[#0D0F0B]",
+    textMain: "text-[#F5F6EF]",
+    textMuted: "text-[#A7AC9F]",
+    line: "border-[#25291F]",
+    bullet: "bg-[#ddff75]",
+    button: "bg-[#ddff75] text-[#0D0F0B] hover:bg-[#b0d941]",
+  },
+  lime: {
+    card: "bg-[#ddff75] border-[#ddff75]",
+    textMain: "text-[#0D0F0B]",
+    textMuted: "text-[#3A4712]",
+    line: "border-[#AFD93F]",
+    bullet: "bg-[#0D0F0B]",
+    button: "bg-[#0D0F0B] text-[#F5F6EF] hover:bg-[#25291F]",
+  },
+} as const;
+---
+
+<section
+  id="opciones"
+  aria-labelledby="opciones-title"
+  class="w-full max-w-360 mx-auto flex flex-col gap-10 sm:gap-12 px-5 py-14 sm:px-8 sm:py-16 xl:px-16 xl:py-22"
+>
+  <header class="flex flex-col gap-4 xl:gap-5">
+    <p class="text-[11px]/[normal] text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px]">
+      {eyebrow}
+    </p>
+    <h2
+      id="opciones-title"
+      data-aos="fade-up"
+      class="text-[48px]/[44px] sm:text-[64px]/[56px] xl:text-[88px]/[76px] text-[#0D0F0B] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold"
+    >
+      {heading}
+    </h2>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {plans.map((plan, index) => {
+      const theme = themes[plan.theme];
+      return (
+        <div id={plan.id}>
+          {/* AOS va en su propio div: así no choca con el hover de la card. */}
+          <div data-aos="fade-up" data-aos-delay={index * 100} class="h-full">
+            <article
+              aria-labelledby={`${plan.id}-title`}
+              class={`group h-full flex flex-col gap-7 p-5 sm:p-6 xl:p-9 border transition-transform duration-300 ease-out motion-safe:hover:-translate-y-2 ${theme.card}`}
+            >
+              <div class="flex flex-col gap-4.5">
+                <div
+                  class={`flex justify-between items-center text-[11px]/[normal] font-['Geist_Mono',system-ui,sans-serif] tracking-[1.6px] ${theme.textMuted}`}
+                >
+                  <span>{plan.number}</span>
+                  <span>{plan.category}</span>
+                </div>
+                <h3
+                  id={`${plan.id}-title`}
+                  class={`text-[42px]/[40px] xl:text-[60px]/[54px] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold ${theme.textMain}`}
+                >
+                  {plan.title}
+                </h3>
+                <p
+                  class={`text-[16px]/[25px] font-['Instrument_Sans',system-ui,sans-serif] ${theme.textMuted}`}
+                >
+                  {plan.description}
+                </p>
+                <p
+                  class={`text-[15px]/[24px] font-['Instrument_Sans',system-ui,sans-serif] ${theme.textMain}`}
+                >
+                  <strong class="font-semibold">Ideal para:</strong>{" "}
+                  {plan.idealFor}
+                </p>
+              </div>
+
+              <ul role="list" class="flex flex-col">
+                {plan.features.map((feature, featureIndex) => (
+                  <li
+                    style={`--delay: ${300 + index * 100 + featureIndex * 70}ms`}
+                    class={`plan-feature flex gap-2.5 py-3 items-center border-t text-[15px]/[20px] font-['Instrument_Sans',system-ui,sans-serif] ${theme.line} ${theme.textMain}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      class={`w-1.5 h-1.5 shrink-0 transition-transform duration-300 ease-out group-hover:scale-150 ${theme.bullet}`}
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-auto flex flex-col gap-4">
+                <Button
+                  label={plan.quoteLabel}
+                  href={whatsappUrl(plan.quoteMessage)}
+                  target="_blank"
+                  class={`w-full py-3! font-['Instrument_Sans',system-ui,sans-serif] ${theme.button}`}
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  /* Lo que incluye cada plan entra línea por línea cuando AOS muestra la card. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.aos-enabled [data-aos]:not(.aos-animate)) .plan-feature {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+
+    :global(.aos-enabled .aos-animate) .plan-feature {
+      transition:
+        opacity 400ms ease-out var(--delay),
+        transform 400ms ease-out var(--delay);
+    }
+  }
+</style>

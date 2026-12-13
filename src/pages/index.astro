@@ -1,113 +1,24 @@
 ---
 import SEO from "../components/SEO.astro";
+import Preloader from "../components/Preloader.astro";
 import Hero from "../components/hero.astro";
 import Services from "../components/services.astro";
 import Projects from "../components/projects.astro";
 import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
 import Footer from "../components/footer.astro";
+import { pageGraph } from "../config/jsonld";
 import "../styles/global.css";
 
 const title = "juanra software | Diseño de páginas web en Lima";
 const description =
   "Páginas web, menús digitales y sistemas a medida en Lima, Perú, con SEO y WhatsApp. Hablas directo conmigo. Cotiza gratis.";
 
-const siteUrl = Astro.site!.href;
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": `${siteUrl}#business`,
-      name: "juanra software",
-      alternateName: ["Juanra Software", "juanrasoftware", "juanra"],
-      description:
-        "Desarrollo de páginas web, menús digitales y sistemas de gestión a medida en Lima, Perú",
-      url: siteUrl,
-      telephone: "+51936803108",
-      logo: new URL("/apple-touch-icon.png", siteUrl).href, // 180x180, URL estable
-      image: new URL("/og-image.jpg", siteUrl).href, // 1200x630, URL estable
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Lima",
-        addressRegion: "Lima",
-        addressCountry: "PE",
-      },
-      areaServed: [
-        { "@type": "City", name: "Lima" },
-        { "@type": "Country", name: "Perú" },
-      ],
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:00",
-          closes: "13:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "14:00",
-          closes: "19:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Saturday", "Sunday"],
-          opens: "09:00",
-          closes: "13:00",
-        },
-      ],
-      hasMap: "https://www.google.com/maps?cid=956738372448995822",
-      sameAs: [
-        "https://www.instagram.com/juanra_software",
-        "https://www.tiktok.com/@juanrasoftware",
-      ],
-      email: "juanrasoftware@gmail.com",
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Servicios",
-        itemListElement: [
-          "Páginas web profesionales",
-          "Menús digitales personalizados",
-          "Sistemas de gestión y logística a medida",
-          "Soporte por WhatsApp",
-        ].map((name) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
-        })),
-      },
-      knowsLanguage: "es",
-      founder: { "@id": `${siteUrl}#person` }, //Solo si el objeto Person existe
-    },
-    {
-      "@type": "Person",
-      "@id": `${siteUrl}#person`,
-      name: "Juanra",
-      jobTitle: "Desarrollador web",
-      url: siteUrl,
-      worksFor: { "@id": `${siteUrl}#business` },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Lima",
-        addressCountry: "PE",
-      },
-      sameAs: [
-        "https://www.instagram.com/juanra_software",
-        "https://www.tiktok.com/@juanrasoftware",
-        "https://www.linkedin.com/in/juan-ramirez-developer"
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}#website`,
-      name: "juanra software",
-      alternateName: ["Juanra Software", "juanrasoftware", "juanra"],
-      url: siteUrl,
-      inLanguage: "es-PE",
-      publisher: { "@id": `${siteUrl}#business` },
-    },
-  ],
-};
+const jsonLd = pageGraph({
+  pathname: Astro.url.pathname,
+  title,
+  description,
+});
 ---
 
 <!doctype html>
@@ -150,6 +61,7 @@ const jsonLd = {
       ></noscript
     >
     <!-- End Google Tag Manager (noscript) -->
+    <Preloader />
     <Hero />
     <div
       data-pencil-name="Interlude"
@@ -198,5 +110,10 @@ const jsonLd = {
 <script>
   import { initAOS } from "../js/aos.js";
 
-  initAOS();
+  // Con preloader, el hero se anima cuando la escalera empieza a abrirse.
+  if (document.documentElement.classList.contains("preloading")) {
+    window.addEventListener("preloader:exit", initAOS, { once: true });
+  } else {
+    initAOS();
+  }
 </script>
