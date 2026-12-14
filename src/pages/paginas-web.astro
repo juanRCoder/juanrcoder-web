@@ -1,10 +1,8 @@
 ---
 import ServiceLayout from "../layouts/ServiceLayout.astro";
-import Navbar from "../components/Navbar.astro";
 import Projects from "../components/projects.astro";
 import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
-import Footer from "../components/footer.astro";
 import ServiceHero from "../components/ServiceHero.astro";
 import ServicePlans from "../components/ServicePlans.astro";
 import ServiceFaq from "../components/ServiceFaq.astro";
@@ -23,10 +21,6 @@ const WA_PAGE_MESSAGE =
 
 const WA_QUESTION_MESSAGE =
   "¡Hola Juanra! 👋 Tengo una duda sobre las páginas web para mi negocio.";
-
-const title = "Páginas web para negocios en Lima | juanra software";
-const description =
-  "Elige una página web de una sola página o un sitio web con varias páginas para tu negocio en Lima. Diseño a medida, SEO básico y WhatsApp.";
 
 const stats = [
   { value: "7", label: "Días de entrega" },
@@ -111,48 +105,43 @@ const faqs = [
   },
 ];
 
-// Datos estructurados: se editan en config/jsonld.ts
-const webpage = webpages.find((w) => w.url.endsWith("/paginas-web/"));
-const breadcrumblist = breadcrumblists.find((b) =>
-  b["@id"].includes("/paginas-web/"),
-);
-const service = services.find((s) => s.url.endsWith("/paginas-web/"));
+const siteUrl = `${Astro.site!.href}paginas-web/`;
+const title = "Páginas web para negocios en Lima | juanra software";
+const description =
+  "Elige una página web de una sola página o un sitio web con varias páginas para tu negocio en Lima. Diseño a medida, SEO básico y WhatsApp.";
+// Datos estructurados
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     localBusiness,
     person,
     website,
-    { ...webpage, name: title, description },
-    breadcrumblist,
-    service,
+    { ...webpages.find((w) => w.url === siteUrl), name: title, description },
+    breadcrumblists.find((b) => b["@id"] === `${siteUrl}#breadcrumb`),
+    services.find((s) => s.url === siteUrl),
   ],
 };
 ---
 
 <ServiceLayout title={title} description={description} jsonLd={jsonLd}>
-  <Navbar />
-  <main class="w-full">
-    <ServiceHero
-      breadcrumb="Páginas web"
-      heading="PÁGINAS WEB QUE CONVIERTEN"
-      highlight="VISITAS EN CLIENTES"
-      description="Una página enfocada en un solo objetivo: que tu visitante te escriba, compre o deje sus datos. Perfecta para lanzar un producto o potenciar tus campañas de publicidad."
-      note="Entrega en 7 días · Dominio incluido"
-      ctaLabel="Cotizar mi página web ↗"
-      ctaMessage={WA_PAGE_MESSAGE}
-      stats={stats}
-      plans={plans}
-    />
-    <ServicePlans
-      eyebrow="01 — DOS OPCIONES"
-      heading="PLANES ACTIVOS"
-      plans={plans}
-    />
-    <Projects />
-    <ServiceFaq faqs={faqs} contactMessage={WA_QUESTION_MESSAGE} />
-    <HowWorks />
-    <Cta />
-  </main>
-  <Footer />
+  <ServiceHero
+    breadcrumb="Páginas web"
+    heading="PÁGINAS WEB EN LIMA QUE"
+    highlight="CONVIERTEN VISITAS EN CLIENTES"
+    description="Una página enfocada en un solo objetivo: que tu visitante te escriba, compre o deje sus datos. Perfecta para lanzar un producto o potenciar tus campañas de publicidad."
+    note="Entrega en 7 días · Dominio incluido"
+    ctaLabel="Cotizar mi página web ↗"
+    ctaMessage={WA_PAGE_MESSAGE}
+    stats={stats}
+    plans={plans}
+  />
+  <ServicePlans
+    eyebrow="01 — DOS OPCIONES"
+    heading="PLANES ACTIVOS"
+    plans={plans}
+  />
+  <Projects />
+  <ServiceFaq faqs={faqs} contactMessage={WA_QUESTION_MESSAGE} />
+  <HowWorks />
+  <Cta />
 </ServiceLayout>

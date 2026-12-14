@@ -1,76 +1,75 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/Navbar.astro";
 import Hero from "../components/hero.astro";
 import Services from "../components/services.astro";
 import Projects from "../components/projects.astro";
 import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
 import Footer from "../components/footer.astro";
-import {
-  localBusiness,
-  person,
-  website,
-  webpages,
-} from "../config/jsonld";
+import { localBusiness, person, website, webpages } from "../config/jsonld";
 
-const title = "juanra software | Diseño y desarrollo de páginas web en Lima, Peru";
+const siteUrl = Astro.site!.href;
+const title =
+  "Diseño y Desarrollo de Páginas Webs en Lima, Perú | juanra software";
 const description =
-  "Páginas web, menús digitales y sistemas a medida en Lima, Perú, con SEO y WhatsApp. Hablas directo conmigo. Cotiza gratis.";
-
+  "Páginas Web, Menús Digitales y Sistemas a Medida en Lima, Perú, con SEO y WhatsApp. Hablas directo conmigo. Cotiza gratis.";
 // Datos estructurados
-const webpage = webpages.find((w) => w.url === "https://juanrasoftware.lat/");
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     localBusiness,
     person,
     website,
-    { ...webpage, name: title, description },
+    { ...webpages.find((w) => w.url === siteUrl), name: title, description },
   ],
 };
 ---
 
 <MainLayout title={title} description={description} jsonLd={jsonLd}>
-  <Hero />
-  <div
-    data-pencil-name="Interlude"
-    class="w-full max-w-360 mx-auto flex flex-col gap-6 px-5 py-14 sm:px-8 md:p-[80px_64px] bg-[#EFF1EA] border-t border-[#D2D6C8]"
-  >
+  <Navbar />
+  <main class="w-full">
+    <Hero />
     <div
-      data-aos="fade-up"
-      data-aos-delay={150}
-      data-pencil-name="Eyebrow"
-      class="text-[11px]/[normal] text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px] whitespace-nowrap"
+      data-pencil-name="Interlude"
+      class="w-full max-w-360 mx-auto flex flex-col gap-6 px-5 py-14 sm:px-8 md:p-[80px_64px] bg-[#EFF1EA] border-t border-[#D2D6C8]"
     >
-      LA VERSIÓN CORTA
-    </div>
-    <h2
-      data-pencil-name="Quote"
-      data-aos="fade-up"
-      data-aos-delay={300}
-      class="text-4xl md:text-[58px] text-[#0D0F0B] tracking-normal md:tracking-tighter font-['Big_Shoulders',system-ui,sans-serif] font-bold"
-    >
-      LA MAYORÍA DE LO QUE NECESITAS YA EXISTE. <br class="hidden lg:block" />{" "}
-      SIMPLEMENTE NO FUE DISEÑADO PARA TU NEGOCIO.
-    </h2>
-    <div
-      data-pencil-nameF="Quote Foot"
-      class="w-fit flex gap-3 pt-2 items-center"
-    >
-      <div data-pencil-name="Rule" class="w-14 h-0.5 bg-[#0D0F0B]" />
-      <p
-        data-pencil-name="Note"
+      <div
         data-aos="fade-up"
-        data-aos-delay={450}
-        class="aos-item text-[15px]/[normal] text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif]"
+        data-aos-delay={150}
+        data-pencil-name="Eyebrow"
+        class="text-[11px]/[normal] text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px] whitespace-nowrap"
       >
-        Sin intermediarios: hablas conmigo.
-      </p>
+        LA VERSIÓN CORTA
+      </div>
+      <h2
+        data-pencil-name="Quote"
+        data-aos="fade-up"
+        data-aos-delay={300}
+        class="text-4xl md:text-[58px] text-[#0D0F0B] tracking-normal md:tracking-tighter font-['Big_Shoulders',system-ui,sans-serif] font-bold"
+      >
+        LA MAYORÍA DE LO QUE NECESITAS YA EXISTE. <br class="hidden lg:block" />{" "}
+        SIMPLEMENTE NO FUE DISEÑADO PARA TU NEGOCIO.
+      </h2>
+      <div
+        data-pencil-nameF="Quote Foot"
+        class="w-fit flex gap-3 pt-2 items-center"
+      >
+        <div data-pencil-name="Rule" class="w-14 h-0.5 bg-[#0D0F0B]" />
+        <p
+          data-pencil-name="Note"
+          data-aos="fade-up"
+          data-aos-delay={450}
+          class="aos-item text-[15px]/[normal] text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif]"
+        >
+          Sin intermediarios: hablas conmigo.
+        </p>
+      </div>
     </div>
-  </div>
-  <Services />
-  <Projects />
-  <HowWorks />
-  <Cta />
+    <Services />
+    <Projects />
+    <HowWorks />
+    <Cta />
+  </main>
   <Footer />
 </MainLayout>

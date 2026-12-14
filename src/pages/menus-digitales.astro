@@ -1,13 +1,11 @@
 ---
 import ServiceLayout from "../layouts/ServiceLayout.astro";
-import Navbar from "../components/Navbar.astro";
 import ServiceHero from "../components/ServiceHero.astro";
 import ServicePlans from "../components/ServicePlans.astro";
 import Projects from "../components/projects.astro";
 import ServiceFaq from "../components/ServiceFaq.astro";
 import HowWorks from "../components/howWorks.astro";
 import Cta from "../components/cta.astro";
-import Footer from "../components/footer.astro";
 import type { Plan } from "../config/plans";
 import {
   localBusiness,
@@ -23,10 +21,6 @@ const WA_PAGE_MESSAGE =
 
 const WA_QUESTION_MESSAGE =
   "¡Hola Juanra! 👋 Tengo una duda sobre los menús digitales para mi negocio.";
-
-const title = "Menú digital para restaurantes en Lima | juanra software";
-const description =
-  "Menú digital para restaurantes y catálogo para tiendas en Lima, con fotos, precios y carrito que envía el pedido a tu WhatsApp. Planes de 15 y 35 productos.";
 
 const stats = [
   { value: "14", label: "Días de entrega" },
@@ -119,48 +113,43 @@ const faqs = [
   },
 ];
 
-// Datos estructurados: se editan en config/jsonld.ts
-const webpage = webpages.find((w) => w.url.endsWith("/menus-digitales/"));
-const breadcrumblist = breadcrumblists.find((b) =>
-  b["@id"].includes("/menus-digitales/"),
-);
-const service = services.find((s) => s.url.endsWith("/menus-digitales/"));
+const siteUrl = `${Astro.site!.href}menus-digitales/`;
+const title = "Menú digital para restaurantes en Lima | juanra software";
+const description =
+  "Menú digital para restaurantes y catálogo para tiendas en Lima, con fotos, precios y carrito que envía el pedido a tu WhatsApp. Planes de 15 y 35 productos.";
+// Datos estructurados
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     localBusiness,
     person,
     website,
-    { ...webpage, name: title, description },
-    breadcrumblist,
-    service,
+    { ...webpages.find((w) => w.url === siteUrl), name: title, description },
+    breadcrumblists.find((b) => b["@id"] === `${siteUrl}#breadcrumb`),
+    services.find((s) => s.url === siteUrl),
   ],
 };
 ---
 
 <ServiceLayout title={title} description={description} jsonLd={jsonLd}>
-  <Navbar />
-  <main class="w-full">
-    <ServiceHero
-      breadcrumb="Menús digitales"
-      heading="MENÚS DIGITALES QUE RECIBEN"
-      highlight="PEDIDOS POR WHATSAPP"
-      description="Tu carta o catálogo con fotos y precios, en un enlace que tus clientes abren desde el celular. Para restaurantes, cafeterías y tiendas de Lima."
-      note="15 o 35 productos cargados · Pedidos a tu WhatsApp"
-      ctaLabel="Cotizar mi menú digital ↗"
-      ctaMessage={WA_PAGE_MESSAGE}
-      stats={stats}
-      plans={plans}
-    />
-    <ServicePlans
-      eyebrow="01 — DOS OPCIONES"
-      heading="PLANES ACTIVOS"
-      plans={plans}
-    />
-    <Projects />
-    <ServiceFaq faqs={faqs} contactMessage={WA_QUESTION_MESSAGE} />
-    <HowWorks />
-    <Cta />
-  </main>
-  <Footer />
+  <ServiceHero
+    breadcrumb="Menús digitales"
+    heading="MENÚS DIGITALES EN LIMA QUE"
+    highlight="RECIBEN PEDIDOS POR WHATSAPP"
+    description="Tu carta o catálogo con fotos y precios, en un enlace que tus clientes abren desde el celular. Para restaurantes, cafeterías y tiendas de Lima."
+    note="15 o 35 productos cargados · Pedidos a tu WhatsApp"
+    ctaLabel="Cotizar mi menú digital ↗"
+    ctaMessage={WA_PAGE_MESSAGE}
+    stats={stats}
+    plans={plans}
+  />
+  <ServicePlans
+    eyebrow="01 — DOS OPCIONES"
+    heading="PLANES ACTIVOS"
+    plans={plans}
+  />
+  <Projects />
+  <ServiceFaq faqs={faqs} contactMessage={WA_QUESTION_MESSAGE} />
+  <HowWorks />
+  <Cta />
 </ServiceLayout>

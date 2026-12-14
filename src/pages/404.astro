@@ -1,0 +1,63 @@
+---
+// Netlify muestra esta página cuando una dirección no existe.
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import Button from "../components/ui/Button.astro";
+import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
+
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/paginas-web/", label: "Páginas web" },
+  { href: "/menus-digitales/", label: "Menús digitales" },
+];
+---
+
+<ServiceLayout
+  title="Página no encontrada | juanra software"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <section
+    aria-labelledby="error-title"
+    class="w-full min-h-[80svh] flex items-center px-5 pt-28 pb-14 sm:px-8 md:px-16 bg-[#0B0D09]"
+  >
+    <div class="w-full max-w-310 mx-auto flex flex-col gap-5 md:gap-6.5 items-start">
+      <p class="text-[12px] text-[#ddff75] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px]">
+        ERROR 404
+      </p>
+      <h1
+        id="error-title"
+        class="text-[48px]/[1.1] sm:text-[64px]/[1.1] lg:text-[92px]/[85px] text-[#F5F6EF] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold"
+      >
+        ESTA PÁGINA <span class="text-[#ddff75]">NO EXISTE</span>
+      </h1>
+      <p class="text-[16px]/[24px] md:text-[19px]/[29px] max-w-145 text-[#EDEFE6] font-['Instrument_Sans',system-ui,sans-serif]">
+        Puede que el enlace esté mal escrito o que la página haya cambiado de
+        dirección. Desde aquí puedes seguir:
+      </p>
+      <ul
+        role="list"
+        class="flex flex-wrap gap-x-6 gap-y-2 text-[16px]/[24px] text-[#F5F6EF] font-['Instrument_Sans',system-ui,sans-serif]"
+      >
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="inline-block max-sm:py-2 underline underline-offset-4 hover:text-[#ddff75]"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {/* id="contacto": destino del enlace "Contacto" del menú. */}
+      <div id="contacto" class="mt-2">
+        <Button
+          label="Escríbeme por WhatsApp ↗"
+          href={whatsappUrl(WA_MESSAGES.navbar)}
+          target="_blank"
+          class="bg-[#ddff75] hover:bg-[#b0d941] text-[#121507] hover:-translate-y-px px-7.5! py-4! font-['Instrument_Sans',system-ui,sans-serif]"
+        />
+      </div>
+    </div>
+  </section>
+</ServiceLayout>

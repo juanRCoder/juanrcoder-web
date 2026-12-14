@@ -1,14 +1,17 @@
 ---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
 import SEO from "../components/SEO.astro";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description: string;
-  jsonLd: Record<string, unknown>;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
-const { title, description, jsonLd } = Astro.props;
+const { title, description, jsonLd, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,12 +29,17 @@ const { title, description, jsonLd } = Astro.props;
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
     />
-    <SEO title={title} description={description} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <SEO title={title} description={description} noindex={noindex} />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
     <!-- Google Tag Manager -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      window.dataLayer.push({
+        "gtm.start": new Date().getTime(),
+        event: "gtm.js",
+      });
     </script>
     <script
       is:inline
@@ -42,16 +50,20 @@ const { title, description, jsonLd } = Astro.props;
   </head>
   <body class="bg-[#EFF1EA] flex flex-col min-h-screen overflow-x-hidden">
     <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
+    <noscript>
+      <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-WP9XJ9DM"
         height="0"
         width="0"
-        style="display:none;visibility:hidden"></iframe
-      ></noscript
-    >
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <slot />
+    <Navbar />
+    <main class="w-full">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
 

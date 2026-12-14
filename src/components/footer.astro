@@ -4,11 +4,13 @@ import Facebook from "./icons/Facebook.astro";
 import Instagram from "./icons/Instagram.astro";
 import TikTok from "./icons/TikTok.astro";
 import logoImage from "../assets/logo1.webp";
+import { localBusiness } from "../config/jsonld";
 
 type FooterLink = {
   label: string;
   href?: string;
   icon?: typeof Facebook;
+  external?: boolean; // abre en otra pestaña
 };
 
 const footerData: {
@@ -29,12 +31,36 @@ const footerData: {
       ],
     },
     {
+      // Mismos datos que el JSON-LD y la ficha de Google.
+      title: "Contacto",
+      links: [
+        { label: "+51 936 803 108", href: `tel:${localBusiness.telephone}` },
+        { label: localBusiness.email, href: `mailto:${localBusiness.email}` },
+        {
+          label: "Ver en Google Maps",
+          href: localBusiness.hasMap,
+          external: true,
+        },
+      ],
+    },
+    {
       title: "Redes",
       // Sin `href` el icono se muestra pero no es clicable.
       links: [
-        { label: "Facebook", icon: Facebook /* href: "https://www.facebook.com/..." */ },
-        { label: "Instagram", icon: Instagram, href: "https://www.instagram.com/juanra_software" },
-        { label: "TikTok", icon: TikTok, href: "https://www.tiktok.com/@juanrasoftware" },
+        {
+          label: "Facebook",
+          icon: Facebook /* href: "https://www.facebook.com/..." */,
+        },
+        {
+          label: "Instagram",
+          icon: Instagram,
+          href: "https://www.instagram.com/juanra_software",
+        },
+        {
+          label: "TikTok",
+          icon: TikTok,
+          href: "https://www.tiktok.com/@juanrasoftware",
+        },
       ],
     },
   ],
@@ -75,12 +101,12 @@ const footerData: {
       </div>
       <div
         data-aos="fade-up"
-        class="w-full xl:flex-1 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12 xl:flex xl:gap-18 justify-end items-start"
+        class="w-full xl:w-auto xl:flex-none grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-12 xl:flex xl:gap-12 justify-end items-start"
       >
         {footerData.columns.map((column) => (
           <nav
             aria-labelledby={`footer-col-${column.title}`}
-            class="w-fit min-w-0 flex flex-col gap-3"
+            class="w-fit min-w-0 flex flex-col gap-3 max-sm:last:col-span-2"
           >
             <h3
               id={`footer-col-${column.title}`}
@@ -88,7 +114,10 @@ const footerData: {
             >
               {column.title}
             </h3>
-            <ul class="flex flex-col gap-3 data-social:flex-row data-social:gap-2.5" data-social={column.links.every((l) => l.icon) || undefined}>
+            <ul
+              class="flex flex-col gap-3 data-social:flex-row data-social:gap-2.5"
+              data-social={column.links.every((l) => l.icon) || undefined}
+            >
               {column.links.map((link) => (
                 <li>
                   {link.icon ? (
@@ -115,6 +144,8 @@ const footerData: {
                   ) : link.href ? (
                     <a
                       href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
                       class="inline-block max-sm:py-1 text-[15px]/[21px] sm:text-[14px]/[normal] text-[#A7AC9F] font-['Instrument_Sans',system-ui,sans-serif] hover:underline wrap-break-word"
                     >
                       {link.label}
@@ -142,7 +173,10 @@ const footerData: {
             {footerData.legalLinks.map((legal) => (
               <li class="text-[11px]/[normal] sm:text-[10px]/[normal] text-[#8B9284] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.8px] sm:tracking-[1.2px] whitespace-nowrap">
                 {legal.href ? (
-                  <a href={legal.href} class="inline-block max-sm:py-1 hover:underline">
+                  <a
+                    href={legal.href}
+                    class="inline-block max-sm:py-1 hover:underline"
+                  >
                     {legal.label}
                   </a>
                 ) : (

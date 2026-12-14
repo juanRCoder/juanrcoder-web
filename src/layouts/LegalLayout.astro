@@ -18,21 +18,17 @@ interface Props {
 }
 
 const { title, description, updated } = Astro.props;
+const siteUrl = new URL(Astro.url.pathname, Astro.site).href;
 const pageTitle = `${title} | juanra software`;
-// Datos estructurados: se editan en config/jsonld.ts
-const { pathname } = Astro.url;
-const webpage = webpages.find((w) => w.url.endsWith(pathname));
-const breadcrumblist = breadcrumblists.find((b) =>
-  b["@id"].includes(pathname),
-);
+// Datos estructurados
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     localBusiness,
     person,
     website,
-    { ...webpage, name: pageTitle, description },
-    breadcrumblist,
+    { ...webpages.find((w) => w.url === siteUrl), name: pageTitle, description },
+    breadcrumblists.find((b) => b["@id"] === `${siteUrl}#breadcrumb`),
   ],
 };
 ---
