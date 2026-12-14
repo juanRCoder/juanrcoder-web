@@ -155,15 +155,15 @@ const solutions = [
               </p>
             </div>
 
-            <div class="w-full flex flex-col">
+            <h3 class="w-full flex flex-col">
               {solution.title.map((line) => (
-                <div
+                <span
                   class={`text-[42px]/[38px] sm:text-[48px]/[42px] xl:text-[52px]/[44px] w-full font-['Big_Shoulders',system-ui,sans-serif] font-extrabold ${solution.theme.textMain}`}
                 >
-                  {line}
-                </div>
+                  {`${line} `}
+                </span>
               ))}
-            </div>
+            </h3>
 
             <div
               class={`text-[15px]/[23px] sm:text-[14px]/[22px] w-full font-['Instrument_Sans',system-ui,sans-serif] ${solution.theme.textMuted}`}

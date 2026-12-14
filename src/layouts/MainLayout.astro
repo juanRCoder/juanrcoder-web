@@ -1,0 +1,71 @@
+---
+// Estructura común de la página de inicio: <head>, SEO, analítica, preloader y
+// animaciones. El contenido va en pages/index.astro y entra por el <slot />.
+import SEO from "../components/SEO.astro";
+import Preloader from "../components/Preloader.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd: Record<string, unknown>;
+}
+
+const { title, description, jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <SEO title={title} description={description} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        "gtm.start": new Date().getTime(),
+        event: "gtm.js",
+      });
+    </script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WP9XJ9DM"
+    ></script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body class="box-border h-fit flex flex-col gap-0 justify-start items-start bg-[#EFF1EA] mx-auto overflow-x-hidden">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WP9XJ9DM"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <Preloader />
+    <slot />
+  </body>
+</html>
+
+<script>
+  import { initAOS } from "../js/aos.js";
+
+  // Con preloader, el hero se anima cuando la escalera empieza a abrirse.
+  if (document.documentElement.classList.contains("preloading")) {
+    window.addEventListener("preloader:exit", initAOS, { once: true });
+  } else {
+    initAOS();
+  }
+</script>

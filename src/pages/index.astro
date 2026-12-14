@@ -1,6 +1,5 @@
 ---
-import SEO from "../components/SEO.astro";
-import Preloader from "../components/Preloader.astro";
+import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/hero.astro";
 import Services from "../components/services.astro";
 import Projects from "../components/projects.astro";
@@ -13,13 +12,12 @@ import {
   website,
   webpages,
 } from "../config/jsonld";
-import "../styles/global.css";
 
-const title = "juanra software | Diseño de páginas web en Lima";
+const title = "juanra software | Diseño y desarrollo de páginas web en Lima, Peru";
 const description =
   "Páginas web, menús digitales y sistemas a medida en Lima, Perú, con SEO y WhatsApp. Hablas directo conmigo. Cotiza gratis.";
 
-// Datos estructurados: se editan en config/jsonld.ts
+// Datos estructurados
 const webpage = webpages.find((w) => w.url === "https://juanrasoftware.lat/");
 const jsonLd = {
   "@context": "https://schema.org",
@@ -32,99 +30,47 @@ const jsonLd = {
 };
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0D09" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
-    />
-    <SEO title={title} description={description} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <!-- Google Tag Manager -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-    </script>
-    <script
-      is:inline
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-WP9XJ9DM"
-    ></script>
-    <!-- End Google Tag Manager -->
-  </head>
-  <body class="box-border h-fit flex flex-col gap-0 justify-start items-start bg-[#EFF1EA] mx-auto overflow-x-hidden">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-WP9XJ9DM"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"></iframe
-      ></noscript
-    >
-    <!-- End Google Tag Manager (noscript) -->
-    <Preloader />
-    <Hero />
+<MainLayout title={title} description={description} jsonLd={jsonLd}>
+  <Hero />
+  <div
+    data-pencil-name="Interlude"
+    class="w-full max-w-360 mx-auto flex flex-col gap-6 px-5 py-14 sm:px-8 md:p-[80px_64px] bg-[#EFF1EA] border-t border-[#D2D6C8]"
+  >
     <div
-      data-pencil-name="Interlude"
-      class="w-full max-w-360 mx-auto flex flex-col gap-6 px-5 py-14 sm:px-8 md:p-[80px_64px] bg-[#EFF1EA] border-t border-[#D2D6C8]"
+      data-aos="fade-up"
+      data-aos-delay={150}
+      data-pencil-name="Eyebrow"
+      class="text-[11px]/[normal] text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px] whitespace-nowrap"
     >
-      <div
-        data-aos="fade-up"
-        data-aos-delay={150}
-        data-pencil-name="Eyebrow"
-        class="text-[11px]/[normal] text-[#5C6158] font-['Geist_Mono',system-ui,sans-serif] tracking-[2.4px] whitespace-nowrap"
-      >
-        LA VERSIÓN CORTA
-      </div>
-      <h2
-        data-pencil-name="Quote"
-        data-aos="fade-up"
-        data-aos-delay={300}
-        class="text-4xl md:text-[58px] text-[#0D0F0B] tracking-normal md:tracking-tighter font-['Big_Shoulders',system-ui,sans-serif] font-bold"
-      >
-        LA MAYORÍA DE LO QUE NECESITAS YA EXISTE. <br class="hidden lg:block" />{" "}
-        SIMPLEMENTE NO FUE DISEÑADO PARA TU NEGOCIO.
-      </h2>
-      <div
-        data-pencil-nameF="Quote Foot"
-        class="w-fit flex gap-3 pt-2 items-center"
-      >
-        <div data-pencil-name="Rule" class="w-14 h-0.5 bg-[#0D0F0B]" />
-        <p
-          data-pencil-name="Note"
-          data-aos="fade-up"
-          data-aos-delay={450}
-          class="aos-item text-[15px]/[normal] text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif]"
-        >
-          Sin intermediarios: hablas conmigo.
-        </p>
-      </div>
+      LA VERSIÓN CORTA
     </div>
-    <Services />
-    <Projects />
-    <HowWorks />
-    <Cta />
-    <Footer />
-  </body>
-</html>
-
-<script>
-  import { initAOS } from "../js/aos.js";
-
-  // Con preloader, el hero se anima cuando la escalera empieza a abrirse.
-  if (document.documentElement.classList.contains("preloading")) {
-    window.addEventListener("preloader:exit", initAOS, { once: true });
-  } else {
-    initAOS();
-  }
-</script>
+    <h2
+      data-pencil-name="Quote"
+      data-aos="fade-up"
+      data-aos-delay={300}
+      class="text-4xl md:text-[58px] text-[#0D0F0B] tracking-normal md:tracking-tighter font-['Big_Shoulders',system-ui,sans-serif] font-bold"
+    >
+      LA MAYORÍA DE LO QUE NECESITAS YA EXISTE. <br class="hidden lg:block" />{" "}
+      SIMPLEMENTE NO FUE DISEÑADO PARA TU NEGOCIO.
+    </h2>
+    <div
+      data-pencil-nameF="Quote Foot"
+      class="w-fit flex gap-3 pt-2 items-center"
+    >
+      <div data-pencil-name="Rule" class="w-14 h-0.5 bg-[#0D0F0B]" />
+      <p
+        data-pencil-name="Note"
+        data-aos="fade-up"
+        data-aos-delay={450}
+        class="aos-item text-[15px]/[normal] text-[#5C6158] font-['Instrument_Sans',system-ui,sans-serif]"
+      >
+        Sin intermediarios: hablas conmigo.
+      </p>
+    </div>
+  </div>
+  <Services />
+  <Projects />
+  <HowWorks />
+  <Cta />
+  <Footer />
+</MainLayout>

@@ -52,7 +52,7 @@ const jsonLd = {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Geist+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap"
     />
-    <SEO title={pageTitle} description={description} />
+    <SEO title={pageTitle} description={description} noindex />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-[#EFF1EA] flex flex-col min-h-screen overflow-x-hidden">
