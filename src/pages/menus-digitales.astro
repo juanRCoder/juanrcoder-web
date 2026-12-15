@@ -22,11 +22,6 @@ const WA_PAGE_MESSAGE =
 const WA_QUESTION_MESSAGE =
   "¡Hola Juanra! 👋 Tengo una duda sobre los menús digitales para mi negocio.";
 
-const stats = [
-  { value: "14", label: "Días de entrega" },
-  { value: "0", label: "Apps por descargar" },
-];
-
 const plans: Plan[] = [
   {
     id: "esencial",
@@ -137,10 +132,8 @@ const jsonLd = {
     heading="MENÚS DIGITALES EN LIMA QUE"
     highlight="RECIBEN PEDIDOS POR WHATSAPP"
     description="Tu carta o catálogo con fotos y precios, en un enlace que tus clientes abren desde el celular. Para restaurantes, cafeterías y tiendas de Lima."
-    note="15 o 35 productos cargados · Pedidos a tu WhatsApp"
     ctaLabel="Cotizar mi menú digital ↗"
     ctaMessage={WA_PAGE_MESSAGE}
-    stats={stats}
     plans={plans}
   />
   <ServicePlans

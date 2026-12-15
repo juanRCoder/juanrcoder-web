@@ -22,6 +22,8 @@
 // - Página legal:       [localBusiness, person, website, webpage, breadcrumblist]
 // webpages, breadcrumblists y services son listas: cada página busca el suyo por su URL.
 
+import { WHATSAPP_NUMBER } from "./whatsapp";
+
 /*
  * ─── NEGOCIO LOCAL ───────────────────────────────────────────────────────────
  */
@@ -34,7 +36,7 @@ export const localBusiness = {
   description:
     "Desarrollo de páginas web, menús digitales y sistemas de gestión a medida en Lima, Perú",
   url: "https://juanrasoftware.lat/",
-  telephone: "+51936803108", // igual al de config/whatsapp.ts
+  telephone: `+${WHATSAPP_NUMBER}`,
   email: "juanrasoftware@gmail.com",
   logo: {
     "@type": "ImageObject",
@@ -83,9 +85,9 @@ export const localBusiness = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    telephone: "+51936803108",
+    telephone: `+${WHATSAPP_NUMBER}`,
     email: "juanrasoftware@gmail.com",
-    url: "https://wa.me/51936803108",
+    url: `https://wa.me/${WHATSAPP_NUMBER}`,
     areaServed: "PE",
     availableLanguage: "es",
   },

@@ -22,11 +22,6 @@ const WA_PAGE_MESSAGE =
 const WA_QUESTION_MESSAGE =
   "¡Hola Juanra! 👋 Tengo una duda sobre las páginas web para mi negocio.";
 
-const stats = [
-  { value: "7", label: "Días de entrega" },
-  { value: "0", label: "Plantillas" },
-];
-
 const plans: Plan[] = [
   {
     id: "una-pagina",
@@ -129,10 +124,8 @@ const jsonLd = {
     heading="PÁGINAS WEB EN LIMA QUE"
     highlight="CONVIERTEN VISITAS EN CLIENTES"
     description="Una página enfocada en un solo objetivo: que tu visitante te escriba, compre o deje sus datos. Perfecta para lanzar un producto o potenciar tus campañas de publicidad."
-    note="Entrega en 7 días · Dominio incluido"
     ctaLabel="Cotizar mi página web ↗"
     ctaMessage={WA_PAGE_MESSAGE}
-    stats={stats}
     plans={plans}
   />
   <ServicePlans

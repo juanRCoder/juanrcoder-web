@@ -1,5 +1,4 @@
-// Número único de WhatsApp (mismo que Google Business Profile y JSON-LD).
-export const WHATSAPP_NUMBER = "51936803108";
+export const WHATSAPP_NUMBER = "51956402456"; // Número de WhatsApp en formato internacional sin signos ni espacios
 
 /** Enlace wa.me con mensaje predeterminado. */
 export const whatsappUrl = (message: string) =>

@@ -111,7 +111,7 @@ Si puedes, cuenta qué te hice y cómo te fue. ¡Gracias!
 |---|---|
 | Verificado | ✅ |
 | Nombre sin keywords | ✅ `juanra software` |
-| Teléfono unificado | ✅ +51 936 803 108 en web, JSON-LD y perfil |
+| Teléfono web y JSON-LD | ✅ +51 956 402 456; verificar que coincida con el perfil |
 | Categoría principal | ✅ Diseñador web |
 | Categorías secundarias | ✅ Compañía de software |
 | Servicios con descripción | ✅ Páginas web (desde S/ 500), software y apps (desde S/ 1,200) |

@@ -12,10 +12,8 @@ interface Props {
   heading: string;
   highlight: string; // segunda línea del título, en verde
   description: string;
-  note: string; // texto pequeño arriba a la derecha
   ctaLabel: string;
   ctaMessage: string; // mensaje de WhatsApp
-  stats: { value: string; label: string }[];
   plans: { id: string; number: string; title: string }[];
   image?: ImageMetadata;
 }
@@ -25,10 +23,8 @@ const {
   heading,
   highlight,
   description,
-  note,
   ctaLabel,
   ctaMessage,
-  stats,
   plans,
   image = defaultImage,
 } = Astro.props;
@@ -51,15 +47,6 @@ const {
   <div class="absolute inset-0 bg-[linear-gradient(180deg,#0B0D09F2_0%,#0B0D09CC_55%,#0B0D09D9_100%)] lg:bg-[linear-gradient(90deg,#0B0D09F7_0%,#0B0D09E0_40%,#0B0D0933_75%,#0B0D0966_100%)]" />
   {/* Oscurece la parte baja para que el texto y las cifras se lean sobre la mesa. */}
   <div class="hidden lg:block absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-[#0B0D09] via-[#0B0D09CC] to-transparent" />
-
-  <p
-    data-aos="fade-up"
-    data-aos-delay={150}
-    class="hidden sm:block w-full max-w-360 mx-auto text-right text-[10px]/[16px] md:text-[11px]/[16px] text-[#C9CDC0] uppercase tracking-[1.4px] md:tracking-[2px] font-['Geist_Mono',system-ui,sans-serif] relative"
-  >
-    {note}
-  </p>
-
   <div class="w-full max-w-310 mx-auto my-auto flex flex-col gap-4 md:gap-6.5 items-start relative">
     <nav
       aria-label="Ruta de navegación"
@@ -107,26 +94,6 @@ const {
       />
     </div>
   </div>
-
-  <div class="w-full max-w-360 mx-auto relative">
-    <dl
-      data-aos="fade-up"
-      data-aos-delay={500}
-      class="flex gap-5 sm:gap-8"
-    >
-      {stats.map((stat) => (
-        <div class="flex flex-col-reverse justify-end gap-1">
-          <dt class="text-[11px]/[15px] sm:text-[10px]/[14px] text-[#C9CDC0] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.8px] sm:tracking-[1.2px] uppercase">
-            {stat.label}
-          </dt>
-          <dd class="text-[36px]/[36px] md:text-[40px]/[40px] text-[#F5F6EF] font-['Big_Shoulders',system-ui,sans-serif] font-extrabold">
-            {stat.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-
   <div class="w-full pt-4 border-t border-[#F5F6EF33] relative">
     <ul
       role="list"

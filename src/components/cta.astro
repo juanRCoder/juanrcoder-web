@@ -1,5 +1,4 @@
 ---
-import { Mail } from "@lucide/astro";
 import Button from "./ui/Button.astro";
 import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
 ---
@@ -36,15 +35,6 @@ import { whatsappUrl, WA_MESSAGES } from "../config/whatsapp";
           href={whatsappUrl(WA_MESSAGES.cta)}
           class="bg-black text-white hover:-translate-y-px px-10 py-3 font-['Instrument_Sans',system-ui,sans-serif]"
         />
-        <div class="flex gap-2 items-center">
-          <Mail aria-hidden="true" class="w-3.5 h-3.5 text-[#0d0f0b]" />
-          <a
-            href="mailto:juanrasoftware@gmail.com"
-            class="max-sm:py-2 text-[13px]/[normal] text-[#0D0F0B] font-['Geist_Mono',system-ui,sans-serif] tracking-[0.4px] sm:tracking-[0.8px] whitespace-nowrap"
-          >
-            juanrasoftware@gmail.com
-          </a>
-        </div>
       </div>
     </div>
   </div>
